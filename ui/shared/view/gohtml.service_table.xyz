@@ -1,0 +1,116 @@
+<div id="content" class="wasm-transition">
+<style>
+  .tv-wrap {
+    min-height: calc(100vh - 100px);
+    background: #0c0c1a;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tv-badge {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  .tv-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f1f5f9;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .tv-meta {
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+  .tv-actions {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tv-btn {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: 1.5px solid;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter 0.1s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .tv-btn:active { transform: scale(0.97); filter: brightness(1.1); }
+  .tv-btn.primary   { background: #052e16; border-color: #16a34a; color: #4ade80; }
+  .tv-btn.secondary { background: #071a3a; border-color: #2563eb; color: #93c5fd; }
+  .tv-btn.tertiary  { background: #150d2e; border-color: #7c3aed; color: #c4b5fd; }
+  .tv-btn .btn-icon { font-size: 22px; }
+  .tv-btn .btn-text { display: flex; flex-direction: column; gap: 2px; }
+  .tv-btn .btn-sub  { font-size: 11px; font-weight: 400; opacity: 0.65; }
+  .tv-back {
+    margin-top: 28px;
+    color: #475569;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+  .tv-back:hover { color: #94a3b8; }
+  .tv-badge.d { background:#052e16; border:2px solid #16a34a; }
+  .tv-badge.b { background:#071a3a; border:2px solid #2563eb; }
+  .tv-badge.p { background:#150d2e; border:2px solid #7c3aed; }
+  .tv-badge.r { background:#1a0606; border:2px solid #dc2626; }
+</style>
+
+{{- /* The row (.Item) is the ServiceTable; its area is the first word of its name. The buttons are TablePage's moves
+       (contract/workflow.go): the inline ones as actions, the footer one as the way back. */}}
+<div class="tv-wrap">
+{{ "{{" }} with .Item {{ "}}" }}
+{{ "{{" }} $area := "Dining Room" {{ "}}" }}{{ "{{" }} $cls := "d" {{ "}}" }}{{ "{{" }} $icon := "🍽️" {{ "}}" }}
+{{- "{{" }} if eq (printf "%.3s" .Name) "Bar" {{ "}}" }}{{ "{{" }} $area = "Bar" {{ "}}" }}{{ "{{" }} $cls = "b" {{ "}}" }}{{ "{{" }} $icon = "🍸" {{ "}}" }}
+{{- "{{" }} else if eq (printf "%.5s" .Name) "Patio" {{ "}}" }}{{ "{{" }} $area = "Patio" {{ "}}" }}{{ "{{" }} $cls = "p" {{ "}}" }}{{ "{{" }} $icon = "🌿" {{ "}}" }}
+{{- "{{" }} else if eq (printf "%.7s" .Name) "Private" {{ "}}" }}{{ "{{" }} $area = "Private" {{ "}}" }}{{ "{{" }} $cls = "r" {{ "}}" }}{{ "{{" }} $icon = "🔒" {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+
+  <div class="tv-badge {{ "{{" }} $cls {{ "}}" }}">{{ "{{" }} $icon {{ "}}" }}</div>
+  <div class="tv-name">{{ "{{" }} .Name {{ "}}" }}</div>
+  <div class="tv-meta">{{ "{{" }} $area {{ "}}" }} · {{ "{{" }} .Capacity {{ "}}" }} {{ "{{" }} if eq .Capacity 1 {{ "}}" }}seat{{ "{{" }} else {{ "}}" }}seats{{ "{{" }} end {{ "}}" }}</div>
+
+  <div class="tv-actions">
+{{- with $.Workflow }}{{ range (.Page "TablePage").Transitions }}{{ if eq .Placement "inline" }}
+
+    <button class="tv-btn {{ if eq .Name "OpenTab" }}primary{{ else if eq .Name "ActiveTabs" }}secondary{{ else }}tertiary{{ end }}" onclick="{{ .Navigate }}">
+      <span class="btn-icon"><i class="bi bi-{{ .Icon }}"></i></span>
+      <span class="btn-text">
+        <span>{{ .Label }}</span>
+        <span class="btn-sub">{{ if eq .Name "OpenTab" }}Start taking orders for this table{{ else if eq .Name "ActiveTabs" }}See all active tabs{{ else }}View cocktails, food &amp; more{{ end }}</span>
+      </span>
+    </button>
+{{- end }}{{ end }}{{ end }}
+
+  </div>
+{{- with $.Workflow }}{{ range (.Page "TablePage").Transitions }}{{ if eq .Placement "footer" }}
+
+  <button class="tv-back" onclick="{{ .Navigate }}">
+    <i class="bi bi-{{ .Icon }}"></i> {{ .Label }}
+  </button>
+{{- end }}{{ end }}{{ end }}
+{{ "{{" }} end {{ "}}" }}
+
+</div>
+</div>

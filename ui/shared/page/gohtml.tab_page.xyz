@@ -1,0 +1,54 @@
+{{/* @page: TabPage */}}
+<main class="container py-4">
+  {{ "{{" }} with .Tab {{ "}}" }}
+  <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <p class="text-uppercase text-secondary small fw-bold mb-1">Service check</p>
+      <h1 class="h2 mb-2">Tab #{{ "{{" }} .TabID {{ "}}" }}</h1>
+      <p class="text-secondary mb-0">{{ "{{" }} if .ServiceTable {{ "}}" }}{{ "{{" }} .ServiceTable.Name {{ "}}" }}{{ "{{" }} else {{ "}}" }}Table unavailable{{ "{{" }} end {{ "}}" }} · {{ "{{" }} .GuestCount {{ "}}" }} guests · opened {{ "{{" }} .OpenedAt {{ "}}" }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {{ "{{" }} range $.Transitions {{ "}}" }}
+      <button class="btn btn-outline-secondary" onclick="{{ "{{" }} .Navigate {{ "}}" }}">{{ "{{" }} .Label {{ "}}" }}</button>
+      {{ "{{" }} end {{ "}}" }}
+    </div>
+  </header>
+
+  <section class="row row-cols-2 row-cols-lg-4 g-3 mb-4" aria-label="Tab totals">
+    <div class="col"><div class="card h-100"><div class="card-body"><p class="small text-secondary mb-1">Items open</p><p class="h4 mb-0">{{ "{{" }} .OpenCount {{ "}}" }}</p></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><p class="small text-secondary mb-1">Check total</p><p class="h4 mb-0">${{ "{{" }} .Total {{ "}}" }}</p></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><p class="small text-secondary mb-1">Paid</p><p class="h4 mb-0">${{ "{{" }} .PaidAmount {{ "}}" }}</p></div></div></div>
+    <div class="col"><div class="card h-100 border-success-subtle"><div class="card-body"><p class="small text-secondary mb-1">Balance due</p><p class="h4 mb-0">${{ "{{" }} .BalanceDue {{ "}}" }}</p><p class="small text-secondary mt-1 mb-0">Tips: ${{ "{{" }} .TipTotal {{ "}}" }}</p></div></div></div>
+  </section>
+
+  <section class="card mb-4" aria-labelledby="ticket-lines-title">
+    <div class="card-header bg-white"><h2 id="ticket-lines-title" class="h5 mb-0">Ticket</h2></div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Status</th><th scope="col">Modifiers</th></tr></thead>
+        <tbody>
+          {{ "{{" }} range .Items {{ "}}" }}
+          <tr>
+            <th scope="row">{{ "{{" }} if .MenuItem {{ "}}" }}{{ "{{" }} .MenuItem.Name {{ "}}" }}{{ "{{" }} else {{ "}}" }}Item unavailable{{ "{{" }} end {{ "}}" }}</th>
+            <td>{{ "{{" }} .Quantity {{ "}}" }}</td>
+            <td><span class="badge text-bg-light">{{ "{{" }} if .ItemStatus {{ "}}" }}{{ "{{" }} .ItemStatus.Name {{ "}}" }}{{ "{{" }} else {{ "}}" }}Unknown{{ "{{" }} end {{ "}}" }}</span></td>
+            <td>{{ "{{" }} if .Modifiers {{ "}}" }}{{ "{{" }} range .Modifiers {{ "}}" }}{{ "{{" }} if .Modifier {{ "}}" }}<span class="badge text-bg-secondary me-1">{{ "{{" }} .Modifier.Name {{ "}}" }} × {{ "{{" }} .Quantity {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} else {{ "}}" }}<span class="text-secondary">—</span>{{ "{{" }} end {{ "}}" }}</td>
+          </tr>
+          {{ "{{" }} end {{ "}}" }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="payments-title">
+    <div class="card-header bg-white"><h2 id="payments-title" class="h5 mb-0">Payments and tips</h2></div>
+    <div class="list-group list-group-flush">
+      {{ "{{" }} with $.Tab {{ "}}" }}
+      <div class="list-group-item d-flex justify-content-between gap-3"><span>Paid</span><span>${{ "{{" }} .PaidAmount {{ "}}" }}</span></div>
+      <div class="list-group-item d-flex justify-content-between gap-3"><span>Tips</span><span>${{ "{{" }} .TipTotal {{ "}}" }}</span></div>
+      <div class="list-group-item d-flex justify-content-between gap-3 fw-semibold"><span>Balance due</span><span>${{ "{{" }} .BalanceDue {{ "}}" }}</span></div>
+      {{ "{{" }} end {{ "}}" }}
+    </div>
+  </section>
+  {{ "{{" }} end {{ "}}" }}
+</main>

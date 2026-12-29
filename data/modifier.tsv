@@ -1,0 +1,7 @@
+modifier_id	name	group_name	price_adjustment	active	sort_order	last_update
+1	Extra salsa	Sauce	1.50	true	1	2026-01-01 00:00:00
+2	No onions	Omission	0.00	true	2	2026-01-01 00:00:00
+3	Extra sauce	Sauce	0.75	true	1	2026-01-01 00:00:00
+4	Ranch cup	Side	0.75	true	2	2026-01-01 00:00:00
+5	Extra sesame	Topping	0.25	true	1	2026-01-01 00:00:00
+6	No cucumber	Omission	0.00	true	2	2026-01-01 00:00:00

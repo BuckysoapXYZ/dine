@@ -1,0 +1,129 @@
+{{/* @page: RecipePage */}}
+{{/* Override of gohtml.page.xyz for RecipePage. Context: contract.Page; runtime context: .MenuItem and .MenuItemID. */}}
+<div id="content" class="wasm-transition">
+<style>
+  .rp-wrap   { background:#0c0c1a; min-height:calc(100vh - 100px); padding:16px; color:#e2e8f0; }
+  .rp-top    { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .rp-title  { font-size:22px; font-weight:700; margin:0; }
+  .rp-price  { color:#86efac; font-size:18px; font-weight:700; margin-left:8px; }
+  .rp-link   { color:#94a3b8; font-size:13px; background:none; border:none; cursor:pointer; }
+  .rp-link:hover { color:#e2e8f0; }
+  .rp-cues   { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .rp-badge  { font-size:11px; padding:3px 8px; border-radius:999px; background:#1e293b; color:#cbd5e1; }
+  .rp-card   { background:#111827; border-radius:10px; border:1px solid #1e293b; padding:12px 16px; margin-bottom:16px; }
+  .rp-head   { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.8px; color:#475569; margin-bottom:8px; }
+  .rp-card ul, .rp-card ol { margin:0; padding-left:20px; font-size:14px; line-height:1.7; }
+  .rp-btn    { display:block; width:100%; padding:14px; background:#071a3a; border:1px solid #1d4ed8; color:#60a5fa;
+               border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; text-align:center; margin-bottom:8px; }
+  .rp-btn:hover { background:#0c2a5a; }
+</style>
+<div class="rp-wrap">
+{{ "{{" }} with .MenuItem {{ "}}" }}
+
+  <div class="rp-top">
+    <h1 class="rp-title">{{ "{{" }} .Name {{ "}}" }}{{ "{{" }} with .Ticket {{ "}}" }}<span class="rp-price">${{ "{{" }} .Price {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}</h1>
+    {{- range .Transitions }}{{- if ne .Placement "footer" }}
+    <button class="rp-link" onclick="{{ .Navigate }}"><i class="bi bi-{{ .Icon }} me-1"></i>{{ .Label }}</button>
+    {{- end }}{{- end }}
+  </div>
+
+  <div class="rp-cues">
+    {{ "{{" }} with .RecipeType {{ "}}" }}<span class="rp-badge">{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} if not .Active {{ "}}" }}<span class="rp-badge bg-danger">Not published</span>{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} with .Technique {{ "}}" }}{{ "{{" }} if .Name {{ "}}" }}<span class="rp-badge">{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} with .Glass {{ "}}" }}{{ "{{" }} if .Name {{ "}}" }}<span class="rp-badge">{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} if .Garnish {{ "}}" }}<span class="rp-badge">{{ "{{" }} .Garnish {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} if .Servings {{ "}}" }}<span class="rp-badge">Serves {{ "{{" }} .Servings {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} if .PrepMinutes {{ "}}" }}<span class="rp-badge">Prep {{ "{{" }} .PrepMinutes {{ "}}" }} min</span>{{ "{{" }} end {{ "}}" }}
+    {{ "{{" }} if .CookMinutes {{ "}}" }}<span class="rp-badge">Cook {{ "{{" }} .CookMinutes {{ "}}" }} min</span>{{ "{{" }} end {{ "}}" }}
+  </div>
+
+  {{ "{{" }} with .Modifiers {{ "}}" }}{{ "{{" }} if .Slice {{ "}}" }}
+  <div class="rp-card">
+    <div class="rp-head">Available modifiers</div>
+    <ul>
+      {{ "{{" }} range .Slice {{ "}}" }}{{ "{{" }} if .Active {{ "}}" }}
+      <li>{{ "{{" }} .GroupName {{ "}}" }}: {{ "{{" }} .Name {{ "}}" }}{{ "{{" }} if gt .PriceAdjustment 0.0 {{ "}}" }} (+${{ "{{" }} .PriceAdjustment {{ "}}" }}){{ "{{" }} end {{ "}}" }}</li>
+      {{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+    </ul>
+  </div>
+  {{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+
+  <div class="rp-card">
+    <div class="rp-head">Ingredients</div>
+    <ul>
+{{ "{{" }} with .Lines {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}      <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}    </ul>
+  </div>
+
+  {{ "{{" }} if $.LocalAvailability {{ "}}" }}
+  <div class="rp-card">
+    <div class="rp-head">Local availability by venue</div>
+    <ul>
+      {{ "{{" }} range $.LocalAvailability {{ "}}" }}
+      <li>{{ "{{" }} if .Venue {{ "}}" }}{{ "{{" }} .Venue.Name {{ "}}" }}{{ "{{" }} else {{ "}}" }}Unknown venue{{ "{{" }} end {{ "}}" }}: {{ "{{" }} if .Available {{ "}}" }}Available{{ "{{" }} else {{ "}}" }}86{{ "{{" }} end {{ "}}" }}{{ "{{" }} if .Reason {{ "}}" }} — {{ "{{" }} .Reason {{ "}}" }}{{ "{{" }} end {{ "}}" }}</li>
+      {{ "{{" }} end {{ "}}" }}
+    </ul>
+  </div>
+  {{ "{{" }} end {{ "}}" }}
+
+  <div class="rp-card">
+    <div class="rp-head">Method</div>
+    <ol>
+{{ "{{" }} with .Steps {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}      <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}    </ol>
+  </div>
+
+{{ "{{" }} end {{ "}}" }}
+
+  {{- range .Transitions }}{{- if eq .Placement "footer" }}
+  <button class="rp-btn" onclick="{{ .Navigate }}"><i class="bi bi-{{ .Icon }} me-2"></i>{{ .Label }}</button>
+  {{- end }}{{- end }}
+
+  <template id="rp-menu-card">
+{{ "{{" }} with .MenuItem {{ "}}" }}
+{{ "{{" }} $food := false {{ "}}" }}
+{{ "{{" }} with .RecipeType {{ "}}" }}{{ "{{" }} if eq .Name "Food" {{ "}}" }}{{ "{{" }} $food = true {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+        <div class="drink-details" data-id="{{ "{{" }} .MenuItemID {{ "}}" }}">
+            <div class="drink-photo{{ "{{" }} if $food {{ "}}" }} food-photo{{ "{{" }} end {{ "}}" }}">{{ "{{" }} .Name {{ "}}" }}</div>
+
+            <div class="drink-content-wrapper">
+                <div class="drink-title-row">
+                    <h1 class="drink-title">{{ "{{" }} .Name {{ "}}" }}{{ "{{" }} with .Ticket {{ "}}" }}<span class="rp-price">${{ "{{" }} .Price {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} if not .Active {{ "}}" }}<span class="rp-badge bg-danger">86 · unavailable</span>{{ "{{" }} end {{ "}}" }}</h1>
+                    {{- range .Transitions }}{{- if eq (print .Name) "Edit" }}
+                    <button class="dm-edit-btn" type="button" title="Edit this recipe" onclick="{{ .Navigate }}"><i class="bi bi-pencil me-1"></i>Edit</button>
+                    {{- end }}{{- end }}
+                </div>
+
+                <div class="cues-container">
+                    {{ "{{" }} with .Technique {{ "}}" }}{{ "{{" }} if .Name {{ "}}" }}<span class="badge badge-method">{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+                    {{ "{{" }} with .Glass {{ "}}" }}{{ "{{" }} if .Name {{ "}}" }}<span class="badge badge-glass">{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+                    {{ "{{" }} if .Garnish {{ "}}" }}<span class="badge badge-garnish">{{ "{{" }} .Garnish {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}
+                    {{ "{{" }} if .Servings {{ "}}" }}<span class="badge badge-serves">Serves {{ "{{" }} .Servings {{ "}}" }}</span>{{ "{{" }} end {{ "}}" }}
+                    {{ "{{" }} if .PrepMinutes {{ "}}" }}<span class="badge badge-time">Prep {{ "{{" }} .PrepMinutes {{ "}}" }} min</span>{{ "{{" }} end {{ "}}" }}
+                    {{ "{{" }} if .CookMinutes {{ "}}" }}<span class="badge badge-time">Cook {{ "{{" }} .CookMinutes {{ "}}" }} min</span>{{ "{{" }} end {{ "}}" }}
+                </div>
+{{ "{{" }} if $food {{ "}}" }}
+                <div class="ingredients-title">Ingredients</div>
+                <ul class="ingredients-list">
+{{ "{{" }} with .Lines {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}                    <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}                </ul>
+                <div class="ingredients-title" style="margin-top:22px">Method</div>
+                <ol class="method-list">
+{{ "{{" }} with .Steps {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}                    <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}                </ol>
+{{ "{{" }} else {{ "}}" }}
+                <div class="ingredients-title">Build &amp; Ingredients</div>
+                <ul class="ingredients-list">
+{{ "{{" }} with .Lines {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}                    <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} with .Steps {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}                    <li>{{ "{{" }} .Description {{ "}}" }}</li>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}                </ul>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} if .Source {{ "}}" }}
+                <div class="recipe-source">Source: {{ "{{" }} .Source {{ "}}" }}</div>
+{{ "{{" }} end {{ "}}" }}            </div>
+        </div>
+{{ "{{" }} end {{ "}}" }}
+  </template>
+
+</div>
+</div>

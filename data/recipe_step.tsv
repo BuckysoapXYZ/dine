@@ -1,0 +1,50 @@
+recipe_step_id	menu_item_id	sort_order	description	last_update
+1	1	1	Build over fresh ice in a wine glass	2026-01-01 00:00:00
+2	2	1	Shake all ingredients, strain into a martini glass	2026-01-01 00:00:00
+3	3	1	Shake whiskey, lemon juice, and simple syrup with ice	2026-01-01 00:00:00
+4	3	2	Strain into rocks glass over a large ice cube	2026-01-01 00:00:00
+5	3	3	Gently float red wine over the back of a bar spoon	2026-01-01 00:00:00
+6	4	1	Stir and serve in a rocks glass over a big cube - garnish with a dehydrated orange	2026-01-01 00:00:00
+7	5	1	Shake all ingredients - double strain into a chilled martini glass	2026-01-01 00:00:00
+8	6	1	Shake all ingredients - double strain into a chilled martini glass	2026-01-01 00:00:00
+9	8	1	Top with ginger beer	2026-01-01 00:00:00
+10	8	2	Build in a copper mug	2026-01-01 00:00:00
+11	9	1	Shake, strain into a rocks glass over a big cube, top with tonic water	2026-01-01 00:00:00
+12	10	1	Build in a spanish wine glass - stir	2026-01-01 00:00:00
+13	11	1	Stir all ingredients - pour over large cube in rocks glass	2026-01-01 00:00:00
+14	12	1	Shake all ingredients - pour over fresh ice into an etched Collins glass	2026-01-01 00:00:00
+15	44	1	Top with coke	2026-01-01 00:00:00
+16	45	1	Top with OJ	2026-01-01 00:00:00
+17	56	1	Top with tonic	2026-01-01 00:00:00
+18	57	1	Top with ginger ale	2026-01-01 00:00:00
+19	60	1	Top with grapefruit soda	2026-01-01 00:00:00
+20	63	1	Top with club soda	2026-01-01 00:00:00
+21	74	1	Top with soda water	2026-01-01 00:00:00
+22	75	1	Top with soda water	2026-01-01 00:00:00
+23	76	1	Top with soda water	2026-01-01 00:00:00
+24	81	1	Top with lemonade	2026-01-01 00:00:00
+25	82	1	Fill sugar half full	2026-01-01 00:00:00
+26	82	2	Fill hot water, stir & steep 4-24 hrs	2026-01-01 00:00:00
+27	83	1	Top with soda water	2026-01-01 00:00:00
+28	84	1	Top with ginger ale	2026-01-01 00:00:00
+29	85	1	Top with coke/diet coke	2026-01-01 00:00:00
+30	86	1	On a large plate, mix the cajun spice and cayenne pepper with a little seasoning and use to coat the fish all over.	2026-01-01 00:00:00
+31	86	2	Heat a little oil in a frying pan, add the fish and cook over a medium heat until golden. Reduce the heat and keep frying until cooked through, about 10 minutes. Cook in batches if the pan is crowded.	2026-01-01 00:00:00
+32	86	3	Meanwhile, make the dressing: combine the sour cream, lemon juice and garlic with a little seasoning.	2026-01-01 00:00:00
+33	86	4	Soften the tortillas by heating in the microwave for 5-10 seconds.	2026-01-01 00:00:00
+34	86	5	Pile high with avocado, lettuce and spring onion, add a spoonful of salsa, top with large flakes of fish and drizzle over the dressing.	2026-01-01 00:00:00
+35	87	1	Using sharp kitchen scissors, cut each wing at the knuckle into two pieces.	2026-01-01 00:00:00
+36	87	2	Mix the garlic, lemon zest and juice, cumin and oil with plenty of seasoning, then toss the wings in it to coat.	2026-01-01 00:00:00
+37	87	3	Cover and marinate in the fridge for at least 1 hr, or overnight if you have time.	2026-01-01 00:00:00
+38	87	4	Heat oven to 200C/180C fan/gas 6, or heat an outdoor barbecue.	2026-01-01 00:00:00
+39	87	5	Bake on an oven tray for 45-50 mins until crisp (or barbecue for 20 mins), drizzling over the honey for the final 10 mins.	2026-01-01 00:00:00
+40	87	6	Serve on a platter with olives, nuts, dates, pickled chillies and flatbreads alongside.	2026-01-01 00:00:00
+41	88	1	Pound the garlic with the sea salt in a pestle and mortar (or small food processor) until it forms a paste.	2026-01-01 00:00:00
+42	88	2	Whisk together the oil, lemon juice and zest, dill and garlic paste. Mix in the lamb, cover and marinate in the fridge for at least 2 hrs or overnight. Soak bamboo skewers in cold water if using.	2026-01-01 00:00:00
+43	88	3	Take the lamb out of the fridge 30 mins before cooking and thread the meat onto the skewers.	2026-01-01 00:00:00
+44	88	4	Heat a grill, griddle pan or barbecue to high. Cook the skewers for 2-3 mins on each side, basting with the remaining marinade.	2026-01-01 00:00:00
+45	88	5	Warm the pitta briefly and stuff with the souvlaki. Serve with Greek salad and tzatziki.	2026-01-01 00:00:00
+46	89	1	Peel the cucumbers and cut them into quarters lengthwise. If the seeds are bitter, scrape them out.	2026-01-01 00:00:00
+47	89	2	Cut the cucumbers crosswise into 1/2-inch thick pieces and place in a serving bowl.	2026-01-01 00:00:00
+48	89	3	Sprinkle with salt, then toss with the sesame oil, rice vinegar, basil and chilli flakes.	2026-01-01 00:00:00
+49	89	4	Sprinkle with the toasted sesame seeds and serve.	2026-01-01 00:00:00

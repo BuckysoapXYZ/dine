@@ -1,0 +1,44 @@
+<div id="content" class="wasm-transition">
+{{- /* Open Tab: TabCreatePage's Open move (contract/workflow.go) posts the [data-field] inputs to the
+       "tab.open" command, which opens the tab at the table, then moves to the active tabs. */}}
+<style>
+  .tc-wrap  { min-height:calc(100vh - 100px); background:#0c0c1a; padding:24px 16px; display:flex; flex-direction:column; align-items:center; }
+  .tc-title { font-size:26px; font-weight:700; color:#f1f5f9; margin-bottom:24px; }
+  .tc-form  { width:100%; max-width:400px; display:flex; flex-direction:column; gap:16px; }
+  .tc-lbl   { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.8px; color:#64748b; display:flex; flex-direction:column; gap:6px; }
+  .tc-in    { padding:14px; border-radius:10px; border:1.5px solid #1e293b; background:#111827; color:#f1f5f9; font-size:16px; }
+  .tc-btn   { padding:18px 24px; border-radius:12px; border:1.5px solid #16a34a; background:#052e16; color:#4ade80;
+              font-size:16px; font-weight:600; cursor:pointer; }
+  .tc-btn:active { transform:scale(0.97); }
+</style>
+<div class="tc-wrap">
+  <div class="tc-title">Open Tab</div>
+  <div class="tc-form">
+    <label class="tc-lbl">Table
+      <select class="tc-in" id="tc-table" data-field="service_table_id"></select>
+    </label>
+    <label class="tc-lbl">Guests
+      <input class="tc-in" type="number" min="1" value="2" data-field="guest_count">
+    </label>
+{{- with $.Workflow }}{{ with .Transition "TabCreatePage" "Open" }}
+    <button class="tc-btn" onclick="{{ .Navigate }}"><i class="bi bi-{{ .Icon }} me-2"></i>{{ .Label }}</button>
+{{- end }}{{ end }}
+  </div>
+</div>
+<script>
+(function () {
+  const select = document.getElementById('tc-table');
+  if (!select || select.dataset.ready) return;   // page scripts run again on every re-render
+  select.dataset.ready = '1';
+  // the tables are ServiceTable rows from the type endpoint, by name
+  fetch('/api/type/service_table?limit=200&fields=service_table_id,name,capacity', { headers: { Accept: 'application/json' } })
+    .then((r) => r.ok ? r.json() : { items: [] })
+    .then((page) => (page.items || []).forEach((t) => {
+      const o = document.createElement('option');
+      o.value = t.service_table_id;
+      o.textContent = t.name + ' (' + t.capacity + ')';
+      select.appendChild(o);
+    }));
+})();
+</script>
+</div>

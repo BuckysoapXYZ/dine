@@ -1,0 +1,362 @@
+<div id="content" class="wasm-transition">
+<!-- Recipe editor: one template for edit AND create (create/gohtml.menu_item.xyz is a symlink to this
+     file) and for both recipe types: drinks and food share name, category, method, ingredients and
+     steps; only the "Bar" and "Kitchen" panels differ (data-for-kind).
+     .Graph is the deep MenuItem graph on edit and an empty one on create. Save posts the WHOLE graph
+     (recipe + lines + steps + venues, new ingredients nested inline) as ONE change to /api/mutation;
+     the archetype's upsert.MenuItem service writes it in a single transaction, deletes lines/steps
+     that were removed, and rolls everything back if any part fails. -->
+<style>
+  .rx { --rx-ink:#1c1c1e; --rx-muted:#6e6e73; --rx-line:#e5e5ea; --rx-bg:#f4f4f6; --rx-accent:#0a84ff; --rx-drink:#b45309; --rx-food:#15803d;
+        background: var(--rx-bg); margin: -0.5rem -0.75rem; padding: 0 0 96px; min-height: 100%; color: var(--rx-ink); }
+  .rx[data-kind="drink"] [data-for-kind="food"], .rx[data-kind="food"] [data-for-kind="drink"] { display: none !important; }
+  .rx-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+            background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rx-line); }
+  .rx-top h1 { font-size: 1.1rem; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rx-top .rx-sub { font-size: .75rem; color: var(--rx-muted); }
+  .rx-back { border: 0; background: none; font-size: 1.25rem; color: var(--rx-muted); padding: 4px 6px; border-radius: 8px; }
+  .rx-back:hover { background: var(--rx-line); }
+  .rx-seg { display: inline-flex; background: var(--rx-line); border-radius: 10px; padding: 3px; margin-left: auto; }
+  .rx-seg button { border: 0; background: none; padding: 6px 16px; border-radius: 8px; font-weight: 600; font-size: .85rem; color: var(--rx-muted); }
+  .rx-seg button.on { background: #fff; color: var(--rx-ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .rx-seg button[data-kind="drink"].on { color: var(--rx-drink); }
+  .rx-seg button[data-kind="food"].on { color: var(--rx-food); }
+  .rx-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 900px) { .rx-body { grid-template-columns: 1fr; padding: 12px; } .rx-seg { margin-left: 0; } .rx-top { flex-wrap: wrap; } }
+  .rx-card { background: #fff; border-radius: 14px; border: 1px solid var(--rx-line); padding: 18px 20px; margin-bottom: 20px; }
+  .rx-card h2 { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rx-muted); margin: 0 0 14px;
+                display: flex; align-items: center; gap: 8px; }
+  .rx-card h2 .rx-count { background: var(--rx-line); color: var(--rx-ink); border-radius: 10px; padding: 1px 8px; font-size: .7rem; letter-spacing: 0; }
+  .rx label.rx-l { display: block; font-size: .75rem; font-weight: 600; color: var(--rx-muted); margin-bottom: 4px; }
+  .rx .form-control, .rx .form-select { border-radius: 10px; border-color: var(--rx-line); font-size: .95rem; }
+  .rx .form-control:focus, .rx .form-select:focus { border-color: var(--rx-accent); box-shadow: 0 0 0 3px rgba(10,132,255,.15); }
+  .rx-name { font-size: 1.5rem !important; font-weight: 700; border: 0 !important; border-bottom: 2px solid var(--rx-line) !important; border-radius: 0 !important; padding: 4px 0 !important; }
+  .rx-name:focus { box-shadow: none !important; border-bottom-color: var(--rx-accent) !important; }
+  .rx-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 600px) { .rx-grid3 { grid-template-columns: 1fr 1fr; } }
+  .rx-row { display: grid; grid-template-columns: 26px minmax(0, 2fr) minmax(0, 3fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--rx-line); }
+  .rx-row:first-child { border-top: 0; }
+  .rx-row.rx-step { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .rx-n { width: 26px; height: 26px; border-radius: 50%; background: var(--rx-ink); color: #fff; font-size: .75rem; font-weight: 700;
+          display: flex; align-items: center; justify-content: center; margin-top: 6px; }
+  .rx-grip { color: var(--rx-muted); margin-top: 8px; text-align: center; }
+  .rx-tools { display: flex; gap: 2px; margin-top: 2px; }
+  .rx-tools button { border: 0; background: none; color: var(--rx-muted); padding: 6px 7px; border-radius: 8px; line-height: 1; }
+  .rx-tools button:hover { background: var(--rx-bg); color: var(--rx-ink); }
+  .rx-tools button.rx-del:hover { color: #d70015; }
+  .rx-new { display: none; font-size: .72rem; color: var(--rx-food); margin-top: 4px; align-items: center; gap: 6px; }
+  .rx-row.is-new .rx-new { display: flex; }
+  .rx-new input { width: 90px; font-size: .75rem; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--rx-line); }
+  .rx-add { border: 1px dashed #c7c7cc; background: none; width: 100%; border-radius: 10px; padding: 9px; color: var(--rx-accent); font-weight: 600; font-size: .9rem; margin-top: 8px; }
+  .rx-add:hover { background: rgba(10,132,255,.06); border-color: var(--rx-accent); }
+  .rx-empty { color: var(--rx-muted); font-size: .9rem; padding: 6px 0; }
+  .rx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rx-chip input { display: none; }
+  .rx-chip span { display: inline-block; padding: 6px 14px; border-radius: 16px; border: 1px solid var(--rx-line); font-size: .85rem; cursor: pointer; user-select: none; }
+  .rx-chip input:checked + span { background: var(--rx-ink); border-color: var(--rx-ink); color: #fff; }
+  .rx-total { font-size: .8rem; color: var(--rx-muted); margin-top: 8px; }
+  .rx-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 6; display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+            padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-top: 1px solid var(--rx-line); }
+  .rx-msg { margin-right: auto; font-size: .85rem; }
+  .rx-msg.err { color: #d70015; } .rx-msg.ok { color: var(--rx-food); }
+  .rx-btn { border-radius: 10px; padding: 9px 20px; font-weight: 600; font-size: .9rem; border: 1px solid var(--rx-line); background: #fff; color: var(--rx-ink); }
+  .rx-btn.primary { background: var(--rx-accent); border-color: var(--rx-accent); color: #fff; min-width: 140px; }
+  .rx-btn.primary:disabled { opacity: .6; }
+  .rx-btn.danger { color: #d70015; }
+  .rx-btn.danger:hover { background: #fff1f2; border-color: #fecdd3; }
+</style>
+
+<div class="rx" id="rx-root" data-kind="drink"
+     data-id="{{ "{{" }} .Graph.MenuItemID {{ "}}" }}"
+     data-recipe-type="{{ "{{" }} .Graph.RecipeTypeID {{ "}}" }}"
+     data-created-at="{{ "{{" }} if .Graph.MenuItemID {{ "}}" }}{{ "{{" }} .Graph.CreatedAt.Format "2006-01-02T15:04:05.999999999Z07:00" {{ "}}" }}{{ "{{" }} end {{ "}}" }}"
+     data-last-update="{{ "{{" }} if .Graph.MenuItemID {{ "}}" }}{{ "{{" }} .Graph.LastUpdate.Format "2006-01-02T15:04:05.999999999Z07:00" {{ "}}" }}{{ "{{" }} end {{ "}}" }}">
+
+  <div class="rx-top">
+    <button type="button" class="rx-back" data-rx="back" title="Back to the menu"><i class="bi bi-chevron-left"></i></button>
+    <div style="min-width:0">
+      <h1 id="rx-title">{{ "{{" }} if .Graph.MenuItemID {{ "}}" }}{{ "{{" }} .Graph.Name {{ "}}" }}{{ "{{" }} else {{ "}}" }}New recipe{{ "{{" }} end {{ "}}" }}</h1>
+      <div class="rx-sub">{{ "{{" }} if .Graph.MenuItemID {{ "}}" }}Editing recipe #{{ "{{" }} .Graph.MenuItemID {{ "}}" }}{{ "{{" }} else {{ "}}" }}Not saved yet{{ "{{" }} end {{ "}}" }}</div>
+    </div>
+    <div class="rx-seg" id="rx-kinds" role="tablist" aria-label="Recipe type"></div>
+  </div>
+
+  <div class="rx-body">
+    <div>
+      <section class="rx-card">
+        <input class="form-control rx-name mb-3" data-field="name" placeholder="Recipe name" required
+               value="{{ "{{" }} .Graph.Name {{ "}}" }}" autocomplete="off">
+        <div class="rx-grid3">
+          <div><label class="rx-l">Category</label>
+            <select class="form-select" data-field="menu_category_id" data-type="int" data-lookup="menu_category" data-value="{{ "{{" }} .Graph.MenuCategoryID {{ "}}" }}"></select></div>
+          <div><label class="rx-l">Method</label>
+            <select class="form-select" data-field="technique_id" data-type="int" data-lookup="technique" data-value="{{ "{{" }} .Graph.TechniqueID {{ "}}" }}"></select></div>
+          <div><label class="rx-l">Price tier</label>
+            <select class="form-select" data-field="ticket_id" data-type="int" data-lookup="ticket" data-value="{{ "{{" }} .Graph.TicketID {{ "}}" }}"></select></div>
+        </div>
+      </section>
+
+      <section class="rx-card">
+        <h2><i class="bi bi-basket"></i>Ingredients <span class="rx-count" id="rx-lines-count">0</span></h2>
+        <div id="rx-lines">
+{{ "{{" }} with .Graph.Lines {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}          <div class="rx-row" data-line="{{ "{{" }} .MenuItemIngredientID {{ "}}" }}" data-sort="{{ "{{" }} .SortOrder {{ "}}" }}" data-ingredient="{{ "{{" }} .IngredientID {{ "}}" }}" data-ingredient-name="{{ "{{" }} with .Ingredient {{ "}}" }}{{ "{{" }} .Name {{ "}}" }}{{ "{{" }} end {{ "}}" }}" data-description="{{ "{{" }} .Description {{ "}}" }}"></div>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}        </div>
+        <button type="button" class="rx-add" data-rx="add-line"><i class="bi bi-plus-lg me-1"></i>Add ingredient</button>
+        <datalist id="rx-ingredients"></datalist>
+      </section>
+
+      <section class="rx-card">
+        <h2><i class="bi bi-list-ol"></i>Method <span class="rx-count" id="rx-steps-count">0</span></h2>
+        <div id="rx-steps">
+{{ "{{" }} with .Graph.Steps {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}          <div class="rx-row rx-step" data-step="{{ "{{" }} .RecipeStepID {{ "}}" }}" data-sort="{{ "{{" }} .SortOrder {{ "}}" }}" data-description="{{ "{{" }} .Description {{ "}}" }}"></div>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}        </div>
+        <button type="button" class="rx-add" data-rx="add-step"><i class="bi bi-plus-lg me-1"></i>Add step</button>
+      </section>
+    </div>
+
+    <aside>
+      <section class="rx-card" data-for-kind="drink">
+        <h2><i class="bi bi-cup-straw"></i>Bar</h2>
+        <label class="rx-l">Glass</label>
+        <select class="form-select mb-3" data-field="glass_id" data-type="int" data-lookup="glass" data-optional="No glass" data-value="{{ "{{" }} .Graph.GlassID {{ "}}" }}"></select>
+        <label class="rx-l">Garnish</label>
+        <input class="form-control mb-3" data-field="garnish" placeholder="e.g. Lemon twist" value="{{ "{{" }} .Graph.Garnish {{ "}}" }}">
+        <label class="rx-l">Served at</label>
+        <div class="rx-chips" id="rx-venues"
+             data-value="{{ "{{" }} with .Graph.Venues {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }} {{ "{{" }} .VenueID {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}"></div>
+      </section>
+
+      <section class="rx-card" data-for-kind="food">
+        <h2><i class="bi bi-egg-fried"></i>Kitchen</h2>
+        <div class="rx-grid3">
+          <div><label class="rx-l">Serves</label>
+            <input class="form-control" type="number" min="0" data-field="servings" data-type="int" value="{{ "{{" }} .Graph.Servings {{ "}}" }}"></div>
+          <div><label class="rx-l">Prep (min)</label>
+            <input class="form-control" type="number" min="0" data-field="prep_minutes" data-type="int" value="{{ "{{" }} .Graph.PrepMinutes {{ "}}" }}"></div>
+          <div><label class="rx-l">Cook (min)</label>
+            <input class="form-control" type="number" min="0" data-field="cook_minutes" data-type="int" value="{{ "{{" }} .Graph.CookMinutes {{ "}}" }}"></div>
+        </div>
+        <div class="rx-total" id="rx-total"></div>
+        <label class="rx-l mt-3">Source</label>
+        <input class="form-control" type="url" data-field="source" placeholder="https://… (where the recipe came from)" value="{{ "{{" }} .Graph.Source {{ "}}" }}">
+      </section>
+
+      <section class="rx-card">
+        <h2><i class="bi bi-eye"></i>On the menu</h2>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" role="switch" id="rx-active" data-field="active" data-type="bool"
+                 {{ "{{" }} if or .Graph.Active (not .Graph.MenuItemID) {{ "}}" }}checked{{ "{{" }} end {{ "}}" }}>
+          <label class="form-check-label" for="rx-active">Active (shown on the menu)</label>
+        </div>
+        <div class="rx-grid3" style="grid-template-columns:1fr 1fr">
+          <div><label class="rx-l">Sort order</label>
+            <input class="form-control" type="number" data-field="sort_order" data-type="int" value="{{ "{{" }} .Graph.SortOrder {{ "}}" }}"></div>
+          <div><label class="rx-l">Photo file</label>
+            <input class="form-control" data-field="photo_name" placeholder="optional" value="{{ "{{" }} .Graph.PhotoName {{ "}}" }}"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="rx-bar">
+    <span class="rx-msg" id="rx-msg" role="status"></span>
+    {{ "{{" }} if .Graph.MenuItemID {{ "}}" }}<button type="button" class="rx-btn danger" data-rx="delete"><i class="bi bi-trash me-1"></i>Delete</button>{{ "{{" }} end {{ "}}" }}
+    <button type="button" class="rx-btn" data-rx="back">Cancel</button>
+    <button type="button" class="rx-btn primary" data-rx="save"><i class="bi bi-check2 me-1"></i>Save recipe</button>
+  </div>
+  </div>
+<script>
+(function () {
+  const root = document.getElementById('rx-root');
+  if (!root || root.dataset.ready) return;   // page scripts run again on every re-render
+  root.dataset.ready = '1';
+  const $ = (s, el) => (el || root).querySelector(s), $$ = (s, el) => [...(el || root).querySelectorAll(s)];
+  const id = Number(root.dataset.id) || 0;
+  const lookups = {};                        // entity -> rows, from local data or the public list API
+  const ingredientsByName = new Map();
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dirty = () => { if (window.appState) window.appState.isDirty = true; msg(''); };
+  const msg = (text, cls) => { const m = $('#rx-msg'); m.textContent = text; m.className = 'rx-msg ' + (cls || ''); };
+  const kindOf = () => root.dataset.kind;
+  // Save, Delete and Back move to the menu of the recipe's type: the target route of RecipeEditPage.Save
+  // (contract/workflow.go), its Recipe parameter bound from the editor's recipe type.
+  const menuRoute = '{{ with $.Workflow }}{{ (.Transition "RecipeEditPage" "Save").To.Route }}{{ end }}';
+  const menuPath = () => menuRoute.replace('{recipe}', encodeURIComponent(kindOf()));
+
+  // ---- lookups ------------------------------------------------------------------------------
+  const load = async e => {
+    let rows = [];
+    if (window.IsEdge && window.DB && window.Tx) {
+      try {
+        const db = await new window.DB('contract_data').open();
+        if (db && db.objectStoreNames.contains(e)) {
+          const tx = new window.Tx(db, 'readonly', [e]);
+          [rows] = await Promise.all([tx.get(e), tx.commit()]);
+        }
+      } catch (err) { console.warn('Local lookup unavailable for ' + e, err); }
+    }
+    if (!rows.length) {
+      const base = window.location.pathname.startsWith('/edge') ? '/edge/data' : '';
+      const response = await fetch(base + '/api/' + e + '?length=1000', { headers: { Accept: 'application/json' } });
+      rows = response.ok ? await response.json() : [];
+    }
+    return lookups[e] = (rows || []).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.name).localeCompare(b.name));
+  };
+  const fillSelect = sel => {
+    const e = sel.dataset.lookup, key = e + '_id', cur = sel.value || sel.dataset.value || '0';
+    const typeId = Number(root.dataset.recipeType) || 0;
+    const allRows = lookups[e] || [];
+    const rows = allRows.filter(r => !Number(r.recipe_type_id) || Number(r.recipe_type_id) === typeId);
+    const currentRow = allRows.find(r => String(r[key]) === String(sel.value || cur));
+    if (id && currentRow && !rows.includes(currentRow)) rows.unshift(currentRow);
+    sel.innerHTML = (sel.dataset.optional ? '<option value="0">' + esc(sel.dataset.optional) + '</option>' : '') +
+      rows.map(r => '<option value="' + r[key] + '">' + esc(r.name) + '</option>').join('');
+    const selected = cur;
+    if (selected !== '0' || sel.dataset.optional) sel.value = selected;
+    if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+  };
+
+  // ---- recipe type --------------------------------------------------------------------------
+  const setKind = (typeId) => {
+    const t = (lookups.recipe_type || []).find(r => r.recipe_type_id === typeId);
+    if (!t) return;
+    root.dataset.recipeType = typeId;
+    root.dataset.kind = String(t.name).toLowerCase();
+    $$('#rx-kinds button').forEach(b => b.classList.toggle('on', Number(b.dataset.type) === typeId));
+    $$('select[data-lookup]').forEach(fillSelect);
+  };
+
+  // ---- ingredient + step rows (one row builder, two shapes) ---------------------------------
+  const tools = '<div class="rx-tools"><button type="button" data-rx="up" title="Move up"><i class="bi bi-arrow-up"></i></button>' +
+    '<button type="button" data-rx="down" title="Move down"><i class="bi bi-arrow-down"></i></button>' +
+    '<button type="button" class="rx-del" data-rx="remove" title="Remove"><i class="bi bi-x-lg"></i></button></div>';
+  const buildLine = row => {
+    row.className = 'rx-row';
+    row.innerHTML = '<div class="rx-grip"><i class="bi bi-grip-vertical"></i></div>' +
+      '<div><input class="form-control" list="rx-ingredients" placeholder="Ingredient" data-part="ingredient" value="' + esc(row.dataset.ingredientName) + '">' +
+      '<div class="rx-new"><i class="bi bi-stars"></i>New ingredient · unit <input data-part="unit" placeholder="oz, g, each"></div></div>' +
+      '<input class="form-control" placeholder="Amount as printed, e.g. 2 oz Gin" data-part="description" value="' + esc(row.dataset.description) + '">' + tools;
+    markNew(row);
+  };
+  const buildStep = row => {
+    row.className = 'rx-row rx-step';
+    row.innerHTML = '<div class="rx-n"></div><textarea class="form-control" rows="2" placeholder="Describe this step" data-part="description">' +
+      esc(row.dataset.description) + '</textarea>' + tools;
+  };
+  const markNew = row => {
+    const name = $('[data-part=ingredient]', row).value.trim();
+    row.classList.toggle('is-new', !!name && !ingredientsByName.has(name.toLowerCase()));
+  };
+  const renumber = () => {
+    $$('#rx-steps .rx-n').forEach((n, i) => (n.textContent = i + 1));
+    $('#rx-lines-count').textContent = $$('#rx-lines .rx-row').length;
+    $('#rx-steps-count').textContent = $$('#rx-steps .rx-row').length;
+    ['#rx-lines', '#rx-steps'].forEach(s => { if (!$$(s + ' .rx-row').length) $(s).innerHTML = '<div class="rx-empty">Nothing yet.</div>'; });
+  };
+  const addRow = (list, build, focus) => {
+    const empty = $('.rx-empty', $(list)); if (empty) empty.remove();
+    const row = document.createElement('div'); $(list).appendChild(row); build(row); renumber();
+    if (focus) $('input, textarea', row).focus();
+  };
+
+  // ---- totals -------------------------------------------------------------------------------
+  const total = () => {
+    const p = Number($('[data-field=prep_minutes]').value) || 0, c = Number($('[data-field=cook_minutes]').value) || 0;
+    $('#rx-total').textContent = p + c ? 'Ready in ' + (p + c) + ' min' : '';
+  };
+
+  // ---- collect the graph --------------------------------------------------------------------
+  const value = el => el.dataset.type === 'int' ? (parseInt(el.value, 10) || 0)
+    : el.dataset.type === 'bool' ? el.checked : el.value.trim();
+  const collect = () => {
+    const g = {};
+    $$('[data-field]').forEach(el => (g[el.dataset.field] = value(el)));
+    g.recipe_type_id = Number(root.dataset.recipeType) || 0;
+    if (id) { g.menu_item_id = id; g.created_at = root.dataset.createdAt; g.last_update = root.dataset.lastUpdate; }
+    else g.created_at = new Date().toISOString();
+    g.lines = $$('#rx-lines .rx-row').map((row, i) => {
+      const name = $('[data-part=ingredient]', row).value.trim(), known = ingredientsByName.get(name.toLowerCase());
+      const line = { sort_order: i + 1, description: $('[data-part=description]', row).value.trim() || name };
+      if (row.dataset.line) line.menu_item_ingredient_id = Number(row.dataset.line);
+      if (known) line.ingredient_id = known.ingredient_id;
+      else line.ingredient = { name: name, unit: $('[data-part=unit]', row).value.trim() };   // created inside the same transaction
+      return line;
+    }).filter(l => l.ingredient_id || (l.ingredient && l.ingredient.name));
+    g.steps = $$('#rx-steps .rx-row').map((row, i) => {
+      const step = { sort_order: i + 1, description: $('[data-part=description]', row).value.trim() };
+      if (row.dataset.step) step.recipe_step_id = Number(row.dataset.step);
+      return step;
+    }).filter(s => s.description);
+    if (kindOf() === 'drink') g.venues = $$('#rx-venues input:checked').map(c => ({ venue_id: Number(c.value) }));
+    return g;
+  };
+  const send = (change, sync) => fetch('/api/mutation', {
+    method: 'POST',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, sync ? { 'X-Bucky-Sync': 'editor' } : {}),
+    body: JSON.stringify({ changes: [change] })
+  }).then(async r => ({ ok: r.ok, status: r.status, body: await r.text() }));
+
+  const save = async () => {
+    const g = collect();
+    if (!g.name) { msg('Give the recipe a name.', 'err'); $('[data-field=name]').focus(); return; }
+    const btn = $('[data-rx=save]'); btn.disabled = true; msg('Saving…');
+    try {
+      // X-Bucky-Sync turns on the server's stale-write check: saving over a newer version is refused.
+      const r = await send({ entity: 'menu_item', action: id ? 'update' : 'create', payload: g }, !!id);
+      if (!r.ok) {
+        const stale = r.status === 409 && r.body.includes('conflict_override');
+        msg(stale ? 'Someone saved this recipe after you opened it. Reload to see their version.' : 'Not saved: ' + r.body.slice(0, 160), 'err');
+        btn.disabled = false; return;
+      }
+      if (window.appState) window.appState.isDirty = false;
+      msg('Saved', 'ok');
+      window.navigateTo(menuPath());
+    } catch (e) { msg('Not saved: ' + e.message, 'err'); btn.disabled = false; }
+  };
+  const remove = async () => {
+    if (!confirm('Delete "' + ($('[data-field=name]').value || 'this recipe') + '" with its ingredients and steps?')) return;
+    const r = await send({ entity: 'menu_item', action: 'delete', payload: { menu_item_id: id } });
+    if (r.ok) window.navigateTo(menuPath()); else msg('Not deleted: ' + r.body.slice(0, 160), 'err');
+  };
+
+  // ---- events -------------------------------------------------------------------------------
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-rx]'); if (!b) return;
+    const row = b.closest('.rx-row'), act = b.dataset.rx;
+    if (act === 'add-line') addRow('#rx-lines', buildLine, true);
+    else if (act === 'add-step') addRow('#rx-steps', buildStep, true);
+    else if (act === 'remove') { row.remove(); renumber(); dirty(); }
+    else if (act === 'up' && row.previousElementSibling) { row.parentNode.insertBefore(row, row.previousElementSibling); renumber(); dirty(); }
+    else if (act === 'down' && row.nextElementSibling) { row.parentNode.insertBefore(row.nextElementSibling, row); renumber(); dirty(); }
+    else if (act === 'kind') { setKind(Number(b.dataset.type)); dirty(); }
+    else if (act === 'save') save();
+    else if (act === 'delete') remove();
+    else if (act === 'back') window.navigateTo(menuPath());
+  });
+  root.addEventListener('input', e => {
+    dirty();
+    if (e.target.dataset.part === 'ingredient') markNew(e.target.closest('.rx-row'));
+    if (e.target.dataset.field === 'name') $('#rx-title').textContent = e.target.value || 'New recipe';
+    if (/minutes$/.test(e.target.dataset.field || '')) total();
+  });
+
+  // ---- boot ---------------------------------------------------------------------------------
+  $$('#rx-lines .rx-row').sort((a, b) => a.dataset.sort - b.dataset.sort).forEach(r => { $('#rx-lines').appendChild(r); buildLine(r); });
+  $$('#rx-steps .rx-row').sort((a, b) => a.dataset.sort - b.dataset.sort).forEach(r => { $('#rx-steps').appendChild(r); buildStep(r); });
+  renumber(); total();
+  Promise.all(['recipe_type', 'menu_category', 'technique', 'ticket', 'glass', 'venue', 'ingredient'].map(load)).then(() => {
+    lookups.ingredient.forEach(i => ingredientsByName.set(String(i.name).toLowerCase(), i));
+    $('#rx-ingredients').innerHTML = lookups.ingredient.map(i => '<option value="' + esc(i.name) + '">' + esc(i.unit) + '</option>').join('');
+    $$('#rx-lines .rx-row').forEach(markNew);
+    $('#rx-kinds').innerHTML = lookups.recipe_type.map(t => '<button type="button" data-rx="kind" data-type="' + t.recipe_type_id +
+      '" data-kind="' + esc(String(t.name).toLowerCase()) + '"><i class="bi ' + (/food/i.test(t.name) ? 'bi-egg-fried' : 'bi-cup-straw') + ' me-1"></i>' + esc(t.name) + '</button>').join('');
+    const current = new Set((root.querySelector('#rx-venues').dataset.value || '').trim().split(/\s+/).filter(Boolean).map(Number));
+    $('#rx-venues').innerHTML = lookups.venue.map(v => '<label class="rx-chip"><input type="checkbox" value="' + v.venue_id + '"' +
+      (current.has(v.venue_id) ? ' checked' : '') + '><span>' + esc(v.name) + '</span></label>').join('') || '<div class="rx-empty">No venues.</div>';
+    const wanted = new URLSearchParams(location.search).get('recipe');
+    const byName = (lookups.recipe_type.find(t => String(t.name).toLowerCase() === wanted) || lookups.recipe_type[0] || {}).recipe_type_id;
+    setKind(Number(root.dataset.recipeType) || byName);
+  }).catch(e => msg('Could not load lists: ' + e.message, 'err'));
+})();
+</script>
+</div>

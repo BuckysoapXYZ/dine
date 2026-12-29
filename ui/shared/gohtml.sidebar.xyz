@@ -1,0 +1,37 @@
+<style>
+  .nav-section-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #999;
+    padding: 10px 12px 2px;
+    display: block;
+  }
+</style>
+{{- /* The sidebar is HomePage's moves with placement="sidebar", one section per group, in declaration order
+       (contract/workflow.go). The meta domain has no page graph: it lists its types' own pages. */}}
+<ul class="nav flex-column mb-auto">
+{{- with $.Workflow }}{{ $group := "" }}
+{{- range .Root.Transitions }}{{ if eq .Placement "sidebar" }}
+{{- if ne .Group $group }}{{ $group = .Group }}
+
+  <li class="nav-item"><span class="nav-section-label">{{ .Group }}</span></li>
+{{- end }}
+  <li class="nav-item">
+    <a class="nav-link py-2 px-3" href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Href }}" onclick="{{ .Navigate }}; return false;">
+      <i class="bi bi-{{ .Icon }} me-2"></i><span class="sidebar-label">{{ .Label }}</span>
+    </a>
+  </li>
+{{- end }}{{ end }}
+{{- else }}
+{{- range .ComplexTypes }}
+  <li class="nav-item">
+    <a class="nav-link py-2 px-3" href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Moves.List.Href }}" onclick="{{ .Moves.List.Navigate }}; return false;">
+      <span class="sidebar-label">{{ .Name }}</span>
+    </a>
+  </li>
+{{- end }}
+{{- end }}
+
+</ul>

@@ -1,0 +1,2 @@
+payment_id	tab_id	shift_id	amount	tip_amount	payment_method	payment_status	paid_at	last_update
+1	1	2	57.00	11.40	card	settled	2026-01-01 14:45:00	2026-01-01 14:45:00

@@ -1,0 +1,185 @@
+{{ $entity := . }}
+{{- /* A card is TicketsPage's Ticket move, bound from the row (contract/workflow.go). */}}
+{{- $ticket := "" }}{{ with $.Workflow }}{{ $ticket = (.Transition "TicketsPage" "Ticket").Navigate }}{{ end }}
+<div id="content" class="wasm-transition">
+<style>
+  .queue-wrap { background: #0c0c1a; min-height: calc(100vh - 100px); padding: 10px; }
+
+  /* Status filter tabs */
+  .status-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .status-tabs::-webkit-scrollbar { display: none; }
+  .stab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #1e293b;
+    background: transparent;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stab.active         { border-color: #6366f1; color: #a5b4fc; background: #13123a; }
+  .stab.active-queued  { border-color: #f59e0b; color: #fbbf24; background: #1c1306; }
+  .stab.active-inprog  { border-color: #3b82f6; color: #60a5fa; background: #071933; }
+  .stab.active-ready   { border-color: #22c55e; color: #4ade80; background: #052e16; }
+  .stab.active-done    { border-color: #475569; color: #94a3b8; background: #0f172a; }
+
+  /* Queue cards */
+  .queue-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .q-card {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s;
+  }
+  .q-card.s1 { border-left: 3px solid #f59e0b; }
+  .q-card.s2 { border-left: 3px solid #3b82f6; }
+  .q-card.s3 { border-left: 3px solid #22c55e; }
+  .q-card.s4 { border-left: 3px solid #475569; opacity: 0.6; }
+  .q-card.s5 { border-left: 3px solid #ef4444; opacity: 0.4; }
+
+  .q-status-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .q-status-dot.s1 { background: #f59e0b; box-shadow: 0 0 6px #f59e0b88; }
+  .q-status-dot.s2 { background: #3b82f6; box-shadow: 0 0 6px #3b82f688; }
+  .q-status-dot.s3 { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }
+  .q-status-dot.s4 { background: #475569; }
+  .q-status-dot.s5 { background: #ef4444; }
+
+  .q-body { flex: 1; min-width: 0; }
+  .q-item-id {
+    font-size: 13px; font-weight: 600; color: #f1f5f9;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .q-meta { font-size: 11px; color: #64748b; margin-top: 3px; }
+  .q-notes { font-size: 11px; color: #94a3b8; font-style: italic; margin-top: 2px; }
+
+  .q-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .q-qty {
+    font-size: 18px; font-weight: 700; color: #f1f5f9;
+    min-width: 28px; text-align: center;
+  }
+  .q-status-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .q-status-label.s1 { background: #451a03; color: #fbbf24; }
+  .q-status-label.s2 { background: #072057; color: #60a5fa; }
+  .q-status-label.s3 { background: #052e16; color: #4ade80; }
+  .q-status-label.s4 { background: #0f172a; color: #94a3b8; }
+  .q-status-label.s5 { background: #1a0606; color: #fca5a5; }
+
+  .q-empty {
+    text-align: center; color: #334155; font-size: 14px;
+    padding: 48px 24px;
+  }
+  .q-empty i { font-size: 36px; display: block; margin-bottom: 12px; }
+</style>
+
+<div class="queue-wrap">
+
+  <!-- Status filter -->
+  <div class="status-tabs" id="status-tabs">
+    <button class="stab active" data-s="0" onclick="queueFilter(0,this)">All</button>
+    <button class="stab" data-s="1" onclick="queueFilter(1,this)">Queued</button>
+    <button class="stab" data-s="2" onclick="queueFilter(2,this)">In Progress</button>
+    <button class="stab" data-s="3" onclick="queueFilter(3,this)">Ready</button>
+    <button class="stab" data-s="4" onclick="queueFilter(4,this)">Delivered</button>
+    <button class="stab" data-s="5" onclick="queueFilter(5,this)">Void</button>
+  </div>
+
+  <!-- Queue list -->
+  <div class="queue-list" id="queue-list">
+    {{ "{{" }} range $item := .Items {{ "}}" }}
+    <div class="q-card s{{ "{{" }} $item.ItemStatusID {{ "}}" }}"
+         data-s="{{ "{{" }} $item.ItemStatusID {{ "}}" }}"
+         onclick="{{ $ticket }}">
+
+      <div class="q-status-dot s{{ "{{" }} $item.ItemStatusID {{ "}}" }}"></div>
+
+      <div class="q-body">
+        <div class="q-item-id">Item #{{ "{{" }} $item.MenuItemID {{ "}}" }} · Tab #{{ "{{" }} $item.TabID {{ "}}" }}</div>
+        {{ "{{" }} if $item.Notes {{ "}}" }}
+        <div class="q-notes">{{ "{{" }} $item.Notes {{ "}}" }}</div>
+        {{ "{{" }} end {{ "}}" }}
+        <div class="q-meta">{{ "{{" }} formatTimestampMS $item.CreatedAt {{ "}}" }}</div>
+      </div>
+
+      <div class="q-right">
+        <div class="q-qty">{{ "{{" }} $item.Quantity {{ "}}" }}</div>
+        <div id="qlbl-{{ "{{" }} $item.TabItemID {{ "}}" }}" class="q-status-label s{{ "{{" }} $item.ItemStatusID {{ "}}" }}" data-sid="{{ "{{" }} $item.ItemStatusID {{ "}}" }}"></div>
+      </div>
+    </div>
+    {{ "{{" }} end {{ "}}" }}
+  </div>
+
+  <div id="q-empty" class="q-empty" style="display:none;">
+    <i class="bi bi-check2-all"></i>Queue is clear
+  </div>
+</div>
+
+<script>
+(function(){
+  var STATUS = {1:"Queued",2:"In Progress",3:"Ready",4:"Delivered",5:"Void"};
+  document.querySelectorAll('[id^="qlbl-"]').forEach(function(el){
+    var s = parseInt(el.getAttribute('data-sid'),10);
+    el.textContent = STATUS[s] || '';
+  });
+
+  var cards = document.querySelectorAll('.q-card');
+  if (cards.length === 0) {
+    document.getElementById('q-empty').style.display = 'block';
+  }
+})();
+
+function queueFilter(sid, btn) {
+  document.querySelectorAll('.stab').forEach(function(b){ b.className = 'stab'; });
+
+  var cls = 'active';
+  if (sid===1) cls='active active-queued';
+  else if (sid===2) cls='active active-inprog';
+  else if (sid===3) cls='active active-ready';
+  else if (sid===4||sid===5) cls='active active-done';
+  btn.className = 'stab ' + cls;
+
+  var visible = 0;
+  document.querySelectorAll('.q-card').forEach(function(c){
+    var show = sid===0 || c.dataset.s==sid;
+    c.style.display = show ? 'flex' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('q-empty').style.display = visible===0 ? 'block' : 'none';
+}
+</script>
+</div>
+
+<script>
+(function() {
+  var p = new URLSearchParams(window.location.search);
+  if (!p.has('length') && !p.has('token')) {
+    p.set('length', '100');
+    window.location.search = p.toString();
+  }
+})();
+</script>

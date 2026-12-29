@@ -1,0 +1,61 @@
+{{- /* The role dashboard: one card per group of HomePage's moves (contract/workflow.go). The meta domain
+       expands this template too; it has no page graph, so it lists its types' own pages instead. */ -}}
+<div class="container-fluid p-4">
+  <div class="row g-4 mb-4">
+{{- with $.Workflow }}{{ $moves := .Root.Transitions }}
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="background:#1c1c1e;color:white;">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-person-standing me-2"></i>Server</h5>
+          <div class="d-grid gap-2">
+{{- range $moves }}{{ if and (eq .Group "Server") (eq .Placement "inline") }}
+            <a href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Href }}" class="btn btn-outline-light text-start" onclick="{{ .Navigate }}; return false;">
+              <i class="bi bi-{{ .Icon }} me-2"></i>{{ .Label }}
+            </a>
+{{- end }}{{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="background:#2c2218;color:white;">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-cup-straw me-2"></i>Bartender</h5>
+          <div class="d-grid gap-2">
+{{- range $moves }}{{ if and (eq .Group "Bartender") (eq .Placement "inline") }}
+            <a href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Href }}" class="btn btn-outline-warning text-start" onclick="{{ .Navigate }}; return false;">
+              <i class="bi bi-{{ .Icon }} me-2"></i>{{ .Label }}
+            </a>
+{{- end }}{{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm" style="background:#182c1e;color:white;">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-fire me-2"></i>Kitchen</h5>
+          <div class="d-grid gap-2">
+{{- range $moves }}{{ if and (eq .Group "Kitchen") (eq .Placement "inline") }}
+            <a href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Href }}" class="btn btn-outline-success text-start" onclick="{{ .Navigate }}; return false;">
+              <i class="bi bi-{{ .Icon }} me-2"></i>{{ .Label }}
+            </a>
+{{- end }}{{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+{{- else }}
+{{- range .ComplexTypes }}
+
+    <div class="col-md-4">
+      <a href="{{ "{{" }} $.BaseUrl {{ "}}" }}{{ .Moves.List.Href }}" class="btn btn-outline-dark w-100 text-start p-3" onclick="{{ .Moves.List.Navigate }}; return false;">{{ .Name }}</a>
+    </div>
+{{- end }}
+{{- end }}
+
+  </div>
+</div>

@@ -1,0 +1,3 @@
+shift_id	staff_id	started_at	closed_at	opening_cash	closing_cash	active	notes	last_update
+1	1	2026-01-01 09:00:00	2026-01-01 09:00:00	100.00	0.00	true	Current training shift	2026-01-01 09:00:00
+2	2	2026-01-01 07:00:00	2026-01-01 15:00:00	100.00	100.00	false	Closed sample shift	2026-01-01 15:00:00

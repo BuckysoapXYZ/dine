@@ -1,0 +1,3 @@
+tab_id	service_table_id	shift_id	guest_count	active	opened_at	last_update
+1	1	2	2	false	2026-01-01 14:00:00	2026-01-01 14:50:00
+2	2	1	3	true	2026-01-01 19:10:00	2026-01-01 19:10:00

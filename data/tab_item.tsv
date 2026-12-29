@@ -1,0 +1,4 @@
+tab_item_id	tab_id	menu_item_id	quantity	notes	item_status_id	created_at	last_update
+1	1	86	2	Extra salsa	4	2026-01-01 14:05:00	2026-01-01 14:20:00
+2	1	89	1	No cucumber	4	2026-01-01 14:06:00	2026-01-01 14:45:00
+3	2	87	1	Extra sauce	1	2026-01-01 19:12:00	2026-01-01 19:12:00

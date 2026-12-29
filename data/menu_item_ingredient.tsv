@@ -1,0 +1,326 @@
+menu_item_ingredient_id	menu_item_id	ingredient_id	sort_order	description	last_update
+1	1	0	1	House red blend	2026-01-01 00:00:00
+2	1	0	2	Allspice dram	2026-01-01 00:00:00
+3	1	40	3	Cranberry juice	2026-01-01 00:00:00
+4	1	58	4	Ginger beer	2026-01-01 00:00:00
+5	2	2	1	1 oz Goldies Gin	2026-01-01 00:00:00
+6	2	0	2	1 oz Genepy	2026-01-01 00:00:00
+7	2	37	3	1 oz Lime juice	2026-01-01 00:00:00
+8	2	0	4	1 oz Luxardo maraschino	2026-01-01 00:00:00
+9	3	9	1	2 oz Rye Whiskey or Bourbon	2026-01-01 00:00:00
+10	3	38	2	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+11	3	32	3	0.75 oz Simple syrup	2026-01-01 00:00:00
+12	3	0	4	0.5 oz Red wine (Cabernet or Malbec)	2026-01-01 00:00:00
+13	4	0	1	1.5 oz Lunazul Rep Tequila	2026-01-01 00:00:00
+14	4	0	2	.75 oz Frangelico	2026-01-01 00:00:00
+15	4	16	3	.25 oz sweet vermouth	2026-01-01 00:00:00
+16	4	51	4	2 dashes orange bitters	2026-01-01 00:00:00
+17	5	1	1	2 oz Clock Farm vodka	2026-01-01 00:00:00
+18	5	0	2	.75 oz Pear liquor	2026-01-01 00:00:00
+19	5	38	3	.5 oz Lemon juice	2026-01-01 00:00:00
+20	5	0	4	.25 oz Fig puree	2026-01-01 00:00:00
+21	6	1	1	2 oz Tito's vodka	2026-01-01 00:00:00
+22	6	0	2	.75 oz Pear liquor	2026-01-01 00:00:00
+23	6	38	3	.5 oz Lemon juice	2026-01-01 00:00:00
+24	6	0	4	.25 oz Fig puree	2026-01-01 00:00:00
+25	7	14	1	2 oz Vanilla Vodka	2026-01-01 00:00:00
+26	7	0	2	1.5 oz St. Elder Espresso	2026-01-01 00:00:00
+27	7	0	3	.5 oz Dem syrup	2026-01-01 00:00:00
+28	7	45	4	1 oz Spinning Jennies cold brew coffee	2026-01-01 00:00:00
+29	8	0	1	2 oz Captains	2026-01-01 00:00:00
+30	8	40	2	1 oz Cranberry juice	2026-01-01 00:00:00
+31	8	37	3	.5 oz Lime juice	2026-01-01 00:00:00
+32	9	1	1	2 oz Van Vodka	2026-01-01 00:00:00
+33	9	0	2	1.5 oz St. Elder Espresso	2026-01-01 00:00:00
+34	9	0	3	.5 oz Orange infused Dem Syrup	2026-01-01 00:00:00
+35	9	0	4	1 oz Coffee	2026-01-01 00:00:00
+36	10	2	1	2 oz Batson gin	2026-01-01 00:00:00
+37	10	0	2	1 oz Pink peppercorn rosemary simple	2026-01-01 00:00:00
+38	10	57	3	Fever tree Tonic water	2026-01-01 00:00:00
+39	11	8	1	2 oz Langsford Rd bourbon	2026-01-01 00:00:00
+40	11	0	2	.5 oz Maple syrup	2026-01-01 00:00:00
+41	11	0	3	2 dash chocolate bitters	2026-01-01 00:00:00
+42	12	0	1	2 oz Tequila	2026-01-01 00:00:00
+43	12	0	2	1 oz Honey Sage simple	2026-01-01 00:00:00
+44	12	43	3	1 oz Grapefruit juice	2026-01-01 00:00:00
+45	12	62	4	.5 oz Lemon	2026-01-01 00:00:00
+46	13	2	1	0.75 oz London Dry Gin	2026-01-01 00:00:00
+47	13	22	2	0.75 oz Lillet Blanc	2026-01-01 00:00:00
+48	13	0	3	0.75 oz Blue Curaçao	2026-01-01 00:00:00
+49	13	38	4	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+50	13	29	5	Absinthe rinse	2026-01-01 00:00:00
+51	14	8	1	2 oz Bourbon or Rye	2026-01-01 00:00:00
+52	14	0	2	0.5 oz Butterscotch Liqueur	2026-01-01 00:00:00
+53	14	50	3	2 dashes Angostura bitters	2026-01-01 00:00:00
+54	14	51	4	2 dashes Orange bitters	2026-01-01 00:00:00
+55	15	5	1	2 oz Blanco Tequila	2026-01-01 00:00:00
+56	15	37	2	1 oz Fresh lime juice	2026-01-01 00:00:00
+57	15	39	3	0.5 oz Fresh orange juice	2026-01-01 00:00:00
+58	15	0	4	0.25 oz Agave nectar	2026-01-01 00:00:00
+59	16	0	1	1.5 oz Amaretto	2026-01-01 00:00:00
+60	16	8	2	0.75 oz High-proof Bourbon	2026-01-01 00:00:00
+61	16	38	3	1 oz Fresh lemon juice	2026-01-01 00:00:00
+62	16	32	4	0.25 oz Rich simple syrup	2026-01-01 00:00:00
+63	16	0	5	3-4 dashes Fee Foam	2026-01-01 00:00:00
+64	17	1	1	1 oz Vodka	2026-01-01 00:00:00
+65	17	0	2	1 oz Coffee Liqueur	2026-01-01 00:00:00
+66	17	0	3	1 oz Irish Cream	2026-01-01 00:00:00
+67	17	49	4	1 oz Heavy cream	2026-01-01 00:00:00
+68	18	1	1	1.5 oz Vodka	2026-01-01 00:00:00
+69	18	0	2	0.75 oz Frangelico	2026-01-01 00:00:00
+70	18	0	3	0.25 oz Coffee Liqueur	2026-01-01 00:00:00
+71	18	0	4	1 oz Fresh espresso	2026-01-01 00:00:00
+72	19	10	1	2 oz Blended Scotch Whiskey	2026-01-01 00:00:00
+73	19	16	2	1 oz Sweet Vermouth	2026-01-01 00:00:00
+74	19	50	3	2 dashes Angostura bitters	2026-01-01 00:00:00
+75	20	0	1	2 oz Whiskey	2026-01-01 00:00:00
+76	20	38	2	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+77	20	33	3	0.75 oz Honey syrup	2026-01-01 00:00:00
+78	20	0	4	4-5 oz Boiling water	2026-01-01 00:00:00
+79	21	0	1	1 oz Light Rum	2026-01-01 00:00:00
+80	21	4	2	1 oz Dark Rum	2026-01-01 00:00:00
+81	21	0	3	0.75 oz Amaretto	2026-01-01 00:00:00
+82	21	0	4	1 Fresh orange wheel slice	2026-01-01 00:00:00
+83	21	61	5	1 Fresh lime wheel slice	2026-01-01 00:00:00
+84	21	0	6	2 Luxardo cherries	2026-01-01 00:00:00
+85	22	12	1	2 oz Pierre Ferrand 1840 Cognac	2026-01-01 00:00:00
+86	22	0	2	0.75 oz Pierre Ferrand Dry Curaçao	2026-01-01 00:00:00
+87	22	38	3	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+88	22	0	4	0.25 oz Rich Demerara syrup	2026-01-01 00:00:00
+89	23	0	1	1 1/2 ounce rum	2026-01-01 00:00:00
+90	23	37	2	1 1/2 ounce lime juice	2026-01-01 00:00:00
+91	23	0	3	1 ounce simple	2026-01-01 00:00:00
+92	24	8	1	0.75 oz Bourbon	2026-01-01 00:00:00
+93	24	21	2	0.75 oz Aperol	2026-01-01 00:00:00
+94	24	0	3	0.75 oz Amaro Nonino	2026-01-01 00:00:00
+95	24	38	4	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+96	25	1	1	2 oz Citrus Vodka	2026-01-01 00:00:00
+97	25	38	2	0.75 oz Fresh lemon juice	2026-01-01 00:00:00
+98	25	18	3	0.5 oz Cointreau	2026-01-01 00:00:00
+99	25	32	4	0.25 - 0.5 oz Simple syrup	2026-01-01 00:00:00
+100	26	8	1	2 1/2 ounces bourbon	2026-01-01 00:00:00
+101	26	16	2	1 ounce sweet vermouth	2026-01-01 00:00:00
+102	26	0	3	2 dash Bitters	2026-01-01 00:00:00
+103	27	8	1	2 ounces bourbon	2026-01-01 00:00:00
+104	27	0	2	1/2 ounce Dem	2026-01-01 00:00:00
+105	27	0	3	2 dash bitters	2026-01-01 00:00:00
+106	28	15	1	1 ounce Campari	2026-01-01 00:00:00
+107	28	2	2	1 ounce gin	2026-01-01 00:00:00
+108	28	16	3	1 ounce sweet vermouth	2026-01-01 00:00:00
+109	29	8	1	1 ounce bourbon	2026-01-01 00:00:00
+110	29	15	2	1 ounce Campari	2026-01-01 00:00:00
+111	29	16	3	1 ounce sweet vermouth	2026-01-01 00:00:00
+112	30	1	1	1 1/2 ounce vodka	2026-01-01 00:00:00
+113	30	0	2	1/2 ounce cranberry	2026-01-01 00:00:00
+114	30	37	3	1/2 lime juice	2026-01-01 00:00:00
+115	30	18	4	3/4 ounce Cointreau	2026-01-01 00:00:00
+116	31	2	1	1 1/2 ounce Gin	2026-01-01 00:00:00
+117	31	1	2	1 ounce vodka	2026-01-01 00:00:00
+118	31	0	3	1 ounce Lillet	2026-01-01 00:00:00
+119	32	2	1	1 1/2 ounce gin	2026-01-01 00:00:00
+120	32	0	2	1/2 ounce simple	2026-01-01 00:00:00
+121	32	62	3	1/2 lemon	2026-01-01 00:00:00
+122	32	55	4	Prosecco top	2026-01-01 00:00:00
+123	33	2	1	1 1/2 ounce GIN	2026-01-01 00:00:00
+124	33	62	2	1 1/2 ounce lemon	2026-01-01 00:00:00
+125	33	0	3	1 ounce honey	2026-01-01 00:00:00
+126	34	1	1	2 oz vodka	2026-01-01 00:00:00
+127	34	45	2	1 oz cold brew	2026-01-01 00:00:00
+128	34	32	3	0.5 oz simple syrup	2026-01-01 00:00:00
+129	35	14	1	2 oz vanilla vodka	2026-01-01 00:00:00
+130	35	28	2	1.5 oz chocolate liqueur	2026-01-01 00:00:00
+131	36	2	1	1 oz gin	2026-01-01 00:00:00
+132	36	15	2	1 oz Campari	2026-01-01 00:00:00
+133	36	20	3	1 oz Kahlua	2026-01-01 00:00:00
+134	37	1	1	1.5 oz vodka	2026-01-01 00:00:00
+135	37	27	2	0.75 oz RumChata	2026-01-01 00:00:00
+136	37	20	3	0.75 oz Kahlua	2026-01-01 00:00:00
+137	37	49	4	0.5 oz heavy cream	2026-01-01 00:00:00
+138	38	0	1	Salt rim	2026-01-01 00:00:00
+139	38	18	2	1 oz Cointreau	2026-01-01 00:00:00
+140	38	37	3	1 oz lime juice	2026-01-01 00:00:00
+141	38	0	4	2 oz tequila	2026-01-01 00:00:00
+142	39	1	1	2 oz vodka	2026-01-01 00:00:00
+143	39	37	2	0.5 oz lime juice	2026-01-01 00:00:00
+144	39	58	3	4 - 6 oz ginger beer	2026-01-01 00:00:00
+145	40	1	1	3 oz gin or vodka	2026-01-01 00:00:00
+146	40	17	2	0.5 oz dry vermouth	2026-01-01 00:00:00
+147	41	60	1	Muddle mint leaves	2026-01-01 00:00:00
+148	41	3	2	2 oz white rum	2026-01-01 00:00:00
+149	41	37	3	1 oz lime juice	2026-01-01 00:00:00
+150	41	32	4	0.5 oz simple syrup	2026-01-01 00:00:00
+151	42	0	1	2 oz whiskey	2026-01-01 00:00:00
+152	42	38	2	1 oz lemon juice	2026-01-01 00:00:00
+153	42	0	3	1 tsp sugar	2026-01-01 00:00:00
+154	43	1	1	2 oz gin or vodka	2026-01-01 00:00:00
+155	43	32	2	1 oz simple syrup	2026-01-01 00:00:00
+156	43	37	3	1 oz lime juice	2026-01-01 00:00:00
+157	44	2	1	0.5 oz gin	2026-01-01 00:00:00
+158	44	3	2	0.5 oz white rum	2026-01-01 00:00:00
+159	44	1	3	0.5 oz vodka	2026-01-01 00:00:00
+160	44	5	4	0.5 oz blanco tequila	2026-01-01 00:00:00
+161	44	19	5	0.5 oz triple sec	2026-01-01 00:00:00
+162	44	38	6	0.75 oz lemon juice	2026-01-01 00:00:00
+163	44	32	7	0.5 oz simple syrup	2026-01-01 00:00:00
+164	45	1	1	1 - 2 oz vodka	2026-01-01 00:00:00
+165	46	1	1	2.5 oz vodka	2026-01-01 00:00:00
+166	46	42	2	3/4 cup tomato juice	2026-01-01 00:00:00
+167	46	38	3	2 tbsp lemon juice	2026-01-01 00:00:00
+168	46	0	4	2 tsp worcestershire	2026-01-01 00:00:00
+169	47	4	1	1 oz dark rum	2026-01-01 00:00:00
+170	47	3	2	1 oz white rum	2026-01-01 00:00:00
+171	47	39	3	1 oz orange juice	2026-01-01 00:00:00
+172	47	61	4	1 oz lime	2026-01-01 00:00:00
+173	47	47	5	1 dash grenadine	2026-01-01 00:00:00
+174	47	34	6	0.5 oz orgeat syrup	2026-01-01 00:00:00
+175	48	1	1	1.5 oz vodka	2026-01-01 00:00:00
+176	48	23	2	0.5 oz peach schnapps	2026-01-01 00:00:00
+177	48	39	3	2 oz orange juice	2026-01-01 00:00:00
+178	48	40	4	2 oz cranberry juice	2026-01-01 00:00:00
+179	49	1	1	1.5 oz vodka	2026-01-01 00:00:00
+180	49	20	2	0.75 oz kahlua	2026-01-01 00:00:00
+181	49	49	3	0.75 oz heavy cream	2026-01-01 00:00:00
+182	50	0	1	2.5 oz rum	2026-01-01 00:00:00
+183	50	41	2	3 oz pineapple juice	2026-01-01 00:00:00
+184	50	48	3	1 oz coconut cream	2026-01-01 00:00:00
+185	51	1	1	2 oz vodka	2026-01-01 00:00:00
+186	51	24	2	0.75 oz chambord	2026-01-01 00:00:00
+187	51	38	3	1 oz lemon juice	2026-01-01 00:00:00
+188	51	32	4	1 oz simple syrup	2026-01-01 00:00:00
+189	52	31	1	1 oz creme de violet	2026-01-01 00:00:00
+190	52	30	2	Domaine de Canton	2026-01-01 00:00:00
+191	52	55	3	Prosecco	2026-01-01 00:00:00
+192	53	0	1	1 oz agave	2026-01-01 00:00:00
+193	53	63	2	Muddle cucumber & basil	2026-01-01 00:00:00
+194	53	61	3	1 oz lime	2026-01-01 00:00:00
+195	53	0	4	Tajin rim	2026-01-01 00:00:00
+196	54	8	1	2 oz bourbon	2026-01-01 00:00:00
+197	54	62	2	1 oz lemon	2026-01-01 00:00:00
+198	54	32	3	1 oz rosemary simple syrup	2026-01-01 00:00:00
+199	55	44	1	1 oz cherry juice	2026-01-01 00:00:00
+200	55	37	2	0.5 oz lime juice	2026-01-01 00:00:00
+201	55	58	3	3-4 oz ginger beer	2026-01-01 00:00:00
+202	56	44	1	1 oz cherry juice	2026-01-01 00:00:00
+203	56	0	2	3 dashes Angostura	2026-01-01 00:00:00
+204	56	51	3	3 dashes orange bitters	2026-01-01 00:00:00
+205	57	46	1	1 oz strawberry puree	2026-01-01 00:00:00
+206	57	39	2	2 oz orange juice	2026-01-01 00:00:00
+207	58	39	1	2 oz orange juice	2026-01-01 00:00:00
+208	58	40	2	1 oz cranberry juice	2026-01-01 00:00:00
+209	58	38	3	0.5 oz lemon juice	2026-01-01 00:00:00
+210	58	0	4	0.5 oz simple	2026-01-01 00:00:00
+211	58	0	5	1 dollop whipped cream	2026-01-01 00:00:00
+212	59	55	1	3 oz Prosecco	2026-01-01 00:00:00
+213	59	21	2	2 oz Aperol	2026-01-01 00:00:00
+214	59	0	3	1 oz soda water	2026-01-01 00:00:00
+215	60	5	1	2 oz blanco tequila	2026-01-01 00:00:00
+216	60	37	2	0.5 oz lime juice	2026-01-01 00:00:00
+217	61	12	1	2 oz cognac	2026-01-01 00:00:00
+218	61	18	2	0.75 oz Cointreau	2026-01-01 00:00:00
+219	61	38	3	0.75 oz lemon juice	2026-01-01 00:00:00
+220	62	29	1	Absinthe rinse	2026-01-01 00:00:00
+221	62	9	2	2 oz rye whiskey	2026-01-01 00:00:00
+222	62	32	3	0.5 oz simple syrup	2026-01-01 00:00:00
+223	62	52	4	3 dashes Peychaud's bitters	2026-01-01 00:00:00
+224	63	2	1	2 oz gin	2026-01-01 00:00:00
+225	63	38	2	1 oz lemon juice	2026-01-01 00:00:00
+226	63	32	3	0.5 oz simple syrup	2026-01-01 00:00:00
+227	64	10	1	2 oz blended scotch	2026-01-01 00:00:00
+228	64	38	2	0.75 oz lemon juice	2026-01-01 00:00:00
+229	64	36	3	0.75 oz honey-ginger syrup	2026-01-01 00:00:00
+230	64	0	4	0.25 oz Islay float	2026-01-01 00:00:00
+231	65	4	1	2 oz dark rum	2026-01-01 00:00:00
+232	65	37	2	0.5 oz lime juice	2026-01-01 00:00:00
+233	65	58	3	3-4 oz ginger beer	2026-01-01 00:00:00
+234	66	61	1	Half a lime	2026-01-01 00:00:00
+235	66	0	2	2 tsp fine sugar	2026-01-01 00:00:00
+236	66	13	3	2 oz Cachaça	2026-01-01 00:00:00
+237	67	2	1	2 oz gin	2026-01-01 00:00:00
+238	67	0	2	0.5 oz maraschino	2026-01-01 00:00:00
+239	67	26	3	0.25 oz crème de violette	2026-01-01 00:00:00
+240	67	38	4	0.75 oz lemon juice	2026-01-01 00:00:00
+241	68	29	1	Absinthe rinse	2026-01-01 00:00:00
+242	68	2	2	0.75 oz gin	2026-01-01 00:00:00
+243	68	22	3	0.75 oz Lillet Blanc	2026-01-01 00:00:00
+244	68	0	4	0.75 oz orange liqueur	2026-01-01 00:00:00
+245	68	38	5	0.75 oz lemon juice	2026-01-01 00:00:00
+246	69	0	1	1.5 oz Luna Azul	2026-01-01 00:00:00
+247	69	0	2	1 oz Pamplemousse	2026-01-01 00:00:00
+248	69	0	3	0.25 oz Elderflower	2026-01-01 00:00:00
+249	69	61	4	0.5 oz Lime	2026-01-01 00:00:00
+250	70	1	1	2 oz Vodka	2026-01-01 00:00:00
+251	70	37	2	0.5 oz Lime juice	2026-01-01 00:00:00
+252	70	0	3	0.5 oz Simple	2026-01-01 00:00:00
+253	70	60	4	5 Mint leaves	2026-01-01 00:00:00
+254	71	0	1	1.5 oz Bulleit	2026-01-01 00:00:00
+255	71	0	2	0.5 oz Domain ginger	2026-01-01 00:00:00
+256	71	38	3	1 oz Lemon juice	2026-01-01 00:00:00
+257	71	0	4	1 oz Simple	2026-01-01 00:00:00
+258	71	0	5	6 dashes Fee Foam	2026-01-01 00:00:00
+259	71	64	6	6 Basil leaves	2026-01-01 00:00:00
+260	72	2	1	2 oz Goldies Gin	2026-01-01 00:00:00
+261	72	62	2	0.75 oz Lemon	2026-01-01 00:00:00
+262	72	0	3	0.75 oz Blueberry	2026-01-01 00:00:00
+263	72	0	4	6 dashes Fee Foam	2026-01-01 00:00:00
+264	73	0	1	2 oz Planteray Rum	2026-01-01 00:00:00
+265	73	0	2	1 oz Pineapple	2026-01-01 00:00:00
+266	73	0	3	1 oz Coco	2026-01-01 00:00:00
+267	73	0	4	0.75 oz Strawberry	2026-01-01 00:00:00
+268	73	37	5	0.75 oz Lime juice	2026-01-01 00:00:00
+269	74	0	1	1 oz Bramble	2026-01-01 00:00:00
+270	75	46	1	Strawberry Puree	2026-01-01 00:00:00
+271	75	0	2	1 oz Lemonade	2026-01-01 00:00:00
+272	76	2	1	1 oz Gin	2026-01-01 00:00:00
+273	76	0	2	1 oz Lemonade	2026-01-01 00:00:00
+274	77	8	1	2 oz Bourbon OR Rye	2026-01-01 00:00:00
+275	77	64	2	0.5 oz Basil infused simple	2026-01-01 00:00:00
+276	77	50	3	3 dashes Angostura bitters	2026-01-01 00:00:00
+277	78	0	1	1.5 oz Lunazul blanco	2026-01-01 00:00:00
+278	78	39	2	1 oz Blood orange juice	2026-01-01 00:00:00
+279	78	0	3	0.5 oz Simple	2026-01-01 00:00:00
+280	79	8	1	2.5 oz Bourbon OR Rye	2026-01-01 00:00:00
+281	79	0	2	1 oz Montenegro Amaro	2026-01-01 00:00:00
+282	79	50	3	3 dashes Angostura bitters	2026-01-01 00:00:00
+283	80	2	1	1.5 oz Beefeater gin	2026-01-01 00:00:00
+284	80	0	2	0.5 oz St. Elder	2026-01-01 00:00:00
+285	80	38	3	0.75 oz Lemon juice	2026-01-01 00:00:00
+286	80	0	4	0.75 oz Simple	2026-01-01 00:00:00
+287	81	0	1	2 oz Blueshine Blueberry Liquor	2026-01-01 00:00:00
+288	82	64	1	1/3 quart chopped basil	2026-01-01 00:00:00
+289	83	0	1	1 oz Blackberry shrub	2026-01-01 00:00:00
+290	84	39	1	2 oz Orange juice	2026-01-01 00:00:00
+291	84	46	2	0.5 oz Strawberry puree	2026-01-01 00:00:00
+292	85	0	1	1 oz Raspberry Monin	2026-01-01 00:00:00
+293	85	37	2	0.5 oz Lime juice	2026-01-01 00:00:00
+294	86	68	1	2 tbsp Cajun seasoning	2026-01-01 00:00:00
+295	86	69	2	1 tsp Cayenne pepper	2026-01-01 00:00:00
+296	86	70	3	4 White fish fillets	2026-01-01 00:00:00
+297	86	71	4	1 tsp Vegetable oil	2026-01-01 00:00:00
+298	86	72	5	8 Flour tortillas	2026-01-01 00:00:00
+299	86	73	6	1 Avocado, sliced	2026-01-01 00:00:00
+300	86	74	7	2 Little gem lettuces, shredded	2026-01-01 00:00:00
+301	86	75	8	4 Spring onions, shredded	2026-01-01 00:00:00
+302	86	76	9	300 ml Salsa	2026-01-01 00:00:00
+303	86	77	10	1 pot Sour cream (dressing)	2026-01-01 00:00:00
+304	86	62	11	1 Lemon, juiced (dressing)	2026-01-01 00:00:00
+305	86	78	12	1 clove Garlic, finely chopped (dressing)	2026-01-01 00:00:00
+306	87	79	1	12 Chicken wings	2026-01-01 00:00:00
+307	87	78	2	2 cloves Garlic, minced	2026-01-01 00:00:00
+308	87	62	3	Zest and juice of 1 Lemon	2026-01-01 00:00:00
+309	87	80	4	1 tsp Cumin seeds	2026-01-01 00:00:00
+310	87	81	5	2 tbsp Olive oil	2026-01-01 00:00:00
+311	87	82	6	1 tbsp Honey	2026-01-01 00:00:00
+312	88	78	1	2 cloves Garlic	2026-01-01 00:00:00
+313	88	83	2	2 tsp Sea salt	2026-01-01 00:00:00
+314	88	81	3	4 tbsp Olive oil	2026-01-01 00:00:00
+315	88	62	4	Zest and juice of 1 Lemon	2026-01-01 00:00:00
+316	88	84	5	1 tbsp Dill, chopped	2026-01-01 00:00:00
+317	88	85	6	750 g Lamb leg, diced	2026-01-01 00:00:00
+318	88	86	7	Pita bread, to serve	2026-01-01 00:00:00
+319	89	63	1	2 medium Cucumbers	2026-01-01 00:00:00
+320	89	87	2	1/2 tsp Salt	2026-01-01 00:00:00
+321	89	88	3	2 tsp Sesame oil	2026-01-01 00:00:00
+322	89	89	4	2 tbsp Seasoned rice vinegar	2026-01-01 00:00:00
+323	89	64	5	6 Basil leaves, torn	2026-01-01 00:00:00
+324	89	90	6	1/2 tsp Red chilli flakes	2026-01-01 00:00:00
+325	89	91	7	2 tsp Sesame seeds, toasted	2026-01-01 00:00:00

@@ -1,0 +1,596 @@
+<div id="content" class="wasm-transition">
+<!-- Bar + kitchen menu (ported from dine/index.html). Every tab, row and recipe card is rendered by
+     walking the graph: MenuItem → RecipeType / Technique / Glass / Garnish / Lines / Steps / Venues.
+     RecipeType splits the page into two paths sharing one ingredient catalog:
+     /menu_item?recipe=drink (bar, default) and /menu_item?recipe=food (kitchen).
+     No data is embedded as JS: on /edge the same template runs in WASM against IndexedDB
+     (synced from core); recipe cards use the local page callback too. On /core it runs against the database. -->
+<style>
+        .dine-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            line-height: normal;
+        }
+        /* Undo the layout's Bootstrap reboot so the page renders exactly like the standalone index.html */
+        .dine-menu * { box-sizing: revert; line-height: inherit; }
+        .dine-menu h1 { font-weight: bold; }
+        /* A transformed ancestor (page transitions) would trap position:fixed; neutralise it */
+        *:has(> .dine-menu), *:has(.dine-menu) { transform: none !important; filter: none !important; contain: none !important; animation: none !important; will-change: auto !important; }
+        /* Sidebar order comes from MenuItem.SortOrder, venue tab order from Venue.SortOrder */
+        .dine-menu #dm-menu-list { display: flex; flex-direction: column; }
+        .dine-menu .top-nav .tab-btn { order: 0; }
+        /* Venue tabs are emitted per MenuItem→Venue edge; show only the first of each venue */
+{{ "{{" }} range .Items {{ "}}" }}{{ "{{" }} with .Venues {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}        .dine-menu .tab-btn[data-filter="{{ "{{" }} .VenueID {{ "}}" }}"] ~ .tab-btn[data-filter="{{ "{{" }} .VenueID {{ "}}" }}"] { display: none; }
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}
+        .dine-menu button { font-family: revert; }
+        /* Drink / Food switch: CSS-only (radio + :has) so it also works when scripts don't run (WASM) */
+        .dine-menu .dm-recipe-radio { position: absolute; opacity: 0; pointer-events: none; }
+        .dine-menu:has(#dm-recipe-drink:checked) .menu-item[data-recipe="Food"] { display: none !important; }
+        .dine-menu:has(#dm-recipe-food:checked) .menu-item:not([data-recipe="Food"]) { display: none !important; }
+        .dine-menu:has(#dm-recipe-food:checked) .tab-btn:not([data-filter="All"]) { display: none !important; }
+        .dine-menu:has(#dm-recipe-food:checked) .dm-when-drink,
+        .dine-menu:has(#dm-recipe-drink:checked) .dm-when-food { display: none; }
+        .dine-menu .kind-btn {
+            order: -2;
+            flex: 0 0 auto;
+            align-self: center;
+            margin-bottom: 6px;
+            padding: 7px 14px;
+            border-radius: 16px;
+            border: 1px solid #48484a;
+            color: #a1a1a6;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .dine-menu:has(#dm-recipe-drink:checked) .kind-btn[data-recipe="Drink"],
+        .dine-menu:has(#dm-recipe-food:checked) .kind-btn[data-recipe="Food"] { background: white; color: var(--text-dark); border-color: white; }
+        .dine-menu .dm-home-btn {
+            order: -3;
+            margin-bottom: 6px;
+            padding: 7px 10px;
+            background: transparent;
+        }
+        .dine-menu {
+            --bg-color: #f4f4f6;
+            --sidebar-bg: #ffffff;
+            --text-dark: #1c1c1e;
+            --text-light: #8e8e93;
+            --border-color: #e5e5ea;
+            --active-bg: #e5e5ea;
+        }
+
+        .dine-menu {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        .dine-menu {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Tabs */
+        .dine-menu .top-nav {
+            height: calc(52px + env(safe-area-inset-top));
+            flex-shrink: 0;
+            display: flex;
+            background: var(--text-dark);
+            color: white;
+            padding: calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));
+            gap: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            z-index: 20;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 575.98px) {
+            .dine-menu .top-nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .dine-menu .top-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .dine-menu .top-nav .tab-btn,
+            .dine-menu .top-nav .kind-btn,
+            .dine-menu .top-nav .dm-new-btn {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .dine-menu .top-nav .tab-btn {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+        }
+
+        .dine-menu .tab-btn {
+            flex: 1;
+            background: transparent;
+            color: #a1a1a6;
+            border: none;
+            padding: 10px 2px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .dine-menu .tab-btn.active {
+            color: white;
+            border-bottom: 3px solid white;
+        }
+
+        /* Main Flex Container (Safari Height Fix Applied) */
+        .dine-menu .app-container {
+            flex: 1 1 auto;
+            display: flex;
+            height: calc(100% - 52px - env(safe-area-inset-top));
+            min-height: 0; /* CRITICAL SAFARI FLEX FIX */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Sidebar List */
+        .dine-menu .sidebar {
+            width: 35%;
+            height: 100%;
+            min-height: 0;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            box-sizing: border-box;
+        }
+
+        .dine-menu .menu-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.05rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.1s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dine-menu .menu-item:active, .dine-menu .menu-item.active {
+            background-color: var(--active-bg);
+            font-weight: 700;
+        }
+        .dine-menu .menu-item[data-active="false"] { opacity: .55; }
+        .dine-menu .dm-unlisted-badge { margin-left: 8px; color: #b91c1c; font-size: 10px; font-weight: 800; }
+        .dine-menu .dm-price { margin-left: auto; padding: 0 8px; color: var(--text-secondary); font-size: 13px; }
+
+        .dine-menu .menu-item .arrow {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        /* Detail Area */
+        .dine-menu .main-content {
+            width: 65%;
+            height: 100%;
+            min-height: 0;
+            padding: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-color);
+            box-sizing: border-box;
+        }
+
+        .dine-menu .placeholder-text {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-top: 30vh;
+            text-align: center;
+        }
+
+        .dine-menu .drink-details {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        /* Mobile Header */
+        .dine-menu .mobile-header {
+            display: none;
+            padding: 14px 20px;
+            background: var(--text-dark);
+            color: white;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .dine-menu .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0;
+        }
+
+        /* Banner Header */
+        .dine-menu .drink-photo {
+            width: 100%;
+            height: 120px;
+            background-color: #2c2c2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .dine-menu .drink-content-wrapper {
+            padding: 20px;
+        }
+
+        .dine-menu .drink-title {
+            font-size: 1.75rem;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        /* Badges */
+        .dine-menu .cues-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .dine-menu .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-method { background: var(--text-dark); color: white; }
+        .badge-glass { background: #e0f2fe; color: #0369a1; }
+        .badge-garnish { background: #fef08a; color: #854d0e; }
+        .badge-serves { background: #dcfce7; color: #166534; }
+        .badge-time { background: #fee2e2; color: #991b1b; }
+
+        .dine-menu .drink-photo.food-photo { background-color: #3a2a1a; }
+
+        /* Edit / New open the recipe editor (edit/gohtml.menu_item.xyz, shared by create) */
+        .dine-menu .dm-new-btn {
+            order: 9999;
+            margin-left: auto;
+            flex: 0 0 auto;
+            align-self: center;
+            margin-bottom: 6px;
+            padding: 7px 14px;
+            border-radius: 16px;
+            border: 1px solid white;
+            background: white;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .dine-menu .drink-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .dine-menu .dm-edit-btn {
+            flex: 0 0 auto;
+            margin-top: 6px;
+            padding: 6px 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color, #e5e5ea);
+            background: white;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .dine-menu .dm-edit-btn:hover { background: var(--text-dark); color: white; }
+
+        .dine-menu .method-list {
+            padding-left: 22px;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .dine-menu .method-list li { margin-bottom: 10px; padding-left: 4px; }
+
+        .dine-menu .recipe-source {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            word-break: break-all;
+        }
+
+        .dine-menu .ingredients-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .dine-menu .ingredients-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .dine-menu .ingredients-list li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 8px;
+        }
+
+        .dine-menu .ingredients-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        /* Mobile iPhone Slide-over Styles */
+        @media (max-width: 768px) {
+            .dine-menu .sidebar {
+                width: 100%;
+                border-right: none;
+            }
+
+            .dine-menu .menu-item .arrow {
+                display: block;
+            }
+
+            .dine-menu .main-content {
+                position: absolute;
+                top: 0;
+                left: 100%;
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                background: var(--bg-color);
+                transition: left 0.25s ease-in-out;
+                z-index: 30;
+            }
+
+            .dine-menu .main-content.show {
+                left: 0;
+            }
+
+            .dine-menu .drink-details {
+                border-radius: 0;
+                box-shadow: none;
+                max-width: 100%;
+                min-height: 100%;
+            }
+
+            .dine-menu .placeholder-text {
+                display: none;
+            }
+
+            .dine-menu .mobile-header {
+                display: flex;
+            }
+        }
+</style>
+<div class="dine-menu" id="dm-root">
+<input type="radio" class="dm-recipe-radio" name="dm-recipe" id="dm-recipe-drink" checked>
+<input type="radio" class="dm-recipe-radio" name="dm-recipe" id="dm-recipe-food">
+
+<header class="top-nav" id="dm-venue-tabs">
+{{- with $.Workflow }}{{ with .Transition "MenuPage" "Home" }}    <button type="button" class="kind-btn dm-home-btn" aria-label="Home" title="Home" onclick="{{ .Navigate }}"><i class="bi bi-house" aria-hidden="true"></i></button>
+{{ end }}{{ end }}
+    <label class="kind-btn" for="dm-recipe-drink" data-recipe="Drink" onclick="const r=this.closest('.dine-menu');r.querySelectorAll('.tab-btn').forEach(t=>t.classList.toggle('active',t.dataset.filter==='All'));r.querySelectorAll('.menu-item').forEach(m=>{m.classList.remove('active');m.style.display=''});window.closeDineRecipe();const p=new URLSearchParams(location.search);p.set('recipe','drink');history.replaceState(history.state,'',location.pathname+'?'+p)">Drinks</label>
+    <label class="kind-btn" for="dm-recipe-food" data-recipe="Food" onclick="const r=this.closest('.dine-menu');r.querySelectorAll('.tab-btn').forEach(t=>t.classList.toggle('active',t.dataset.filter==='All'));r.querySelectorAll('.menu-item').forEach(m=>{m.classList.remove('active');m.style.display=''});window.closeDineRecipe();const p=new URLSearchParams(location.search);p.set('recipe','food');history.replaceState(history.state,'',location.pathname+'?'+p)">Food</label>
+    <button class="tab-btn active" data-filter="All" style="order:-1" onclick="const r=this.closest('.dine-menu'),f=this.dataset.filter;r.querySelectorAll('.tab-btn').forEach(t=>t.classList.toggle('active',t===this));window.closeDineRecipe();r.querySelectorAll('.menu-item').forEach(m=>{m.classList.remove('active');m.style.display=(f==='All'||(' '+m.dataset.venues+' ').includes(' '+f+' '))?'':'none'})">ALL</button>
+{{ "{{" }} range .Items {{ "}}" }}{{ "{{" }} with .Venues {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }}    <button class="tab-btn" data-filter="{{ "{{" }} .VenueID {{ "}}" }}" style="order:{{ "{{" }} .SortOrder {{ "}}" }}" onclick="const r=this.closest('.dine-menu'),f=this.dataset.filter;r.querySelectorAll('.tab-btn').forEach(t=>t.classList.toggle('active',t===this));window.closeDineRecipe();r.querySelectorAll('.menu-item').forEach(m=>{m.classList.remove('active');m.style.display=(f==='All'||(' '+m.dataset.venues+' ').includes(' '+f+' '))?'':'none'})">{{ "{{" }} .Name {{ "}}" }}</button>
+{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{- with $.Workflow }}{{ with .Transition "MenuPage" "NewDrink" }}    <button class="dm-new-btn dm-when-drink" title="Add a recipe" onclick="{{ .Navigate }}">+ {{ .Label }}</button>
+{{ end }}{{ with .Transition "MenuPage" "NewDish" }}    <button class="dm-new-btn dm-when-food" title="Add a recipe" onclick="{{ .Navigate }}">+ {{ .Label }}</button>
+{{ end }}{{ end }}
+</header>
+
+<div class="app-container">
+    <div class="sidebar" id="dm-sidebar">
+        <div id="dm-menu-list">
+{{ "{{" }} range .Items {{ "}}" }}            <div class="menu-item" data-id="{{ "{{" }} .MenuItemID {{ "}}" }}" data-active="{{ "{{" }} .Active {{ "}}" }}" data-recipe="{{ "{{" }} with .RecipeType {{ "}}" }}{{ "{{" }} .Name {{ "}}" }}{{ "{{" }} end {{ "}}" }}" data-venues="{{ "{{" }} with .Venues {{ "}}" }}{{ "{{" }} range .Slice {{ "}}" }} {{ "{{" }} .VenueID {{ "}}" }}{{ "{{" }} end {{ "}}" }}{{ "{{" }} end {{ "}}" }}"{{- with $.Workflow }} data-href="{{ (.Transition "MenuPage" "Recipe").Href }}"{{- end }} style="order:{{ "{{" }} .SortOrder {{ "}}" }}"><span>{{ "{{" }} .Name {{ "}}" }}</span>{{ "{{" }} if not .Active {{ "}}" }}<span class="dm-unlisted-badge" aria-label="Not published">Not published</span>{{ "{{" }} end {{ "}}" }}<span class="dm-price">{{ "{{" }} with .Ticket {{ "}}" }}${{ "{{" }} .Price {{ "}}" }}{{ "{{" }} end {{ "}}" }}</span><span class="arrow">›</span></div>
+{{ "{{" }} end {{ "}}" }}        </div>
+    </div>
+
+    <div class="main-content" id="dm-main-content">
+        <div class="mobile-header">
+            <button class="back-btn" id="dm-back-btn" onclick="const r=this.closest('.dine-menu');r.querySelector('.main-content').classList.remove('show');r.querySelectorAll('.menu-item').forEach(e=>e.classList.remove('active'))">
+                <span>←</span> Back to Menu
+            </button>
+        </div>
+
+        <div id="dm-placeholder" class="placeholder-text">
+            <span class="dm-when-drink">Select a drink to view spec</span>
+            <span class="dm-when-food">Select a dish to view recipe</span>
+        </div>
+        <div id="dm-detail"></div>
+    </div>
+</div>
+
+</div>
+<script>
+    (() => {
+        const initialize = () => {
+            const root = document.getElementById('dm-root');
+            if (!root) return;
+            const detail = document.getElementById('dm-detail');
+            const main = document.getElementById('dm-main-content');
+            const placeholder = document.getElementById('dm-placeholder');
+            let openItem = null;
+            let requestID = 0;
+            let interacting = false;
+            let pendingRefresh = false;
+            let interactionTimer = null;
+
+            const params = new URLSearchParams(window.location.search);
+            if (!params.has('length')) {
+                params.set('length', '1000');
+                window.location.search = params.toString();
+                return;
+            }
+            if ((params.get('recipe') || '').toLowerCase() === 'food') {
+                const food = document.getElementById('dm-recipe-food');
+                if (food) food.checked = true;
+            }
+
+            const setItemQuery = (id) => {
+                const url = new URL(window.location.href);
+                if (id) url.searchParams.set('item', id);
+                else url.searchParams.delete('item');
+                history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+            };
+
+            const dataPrefix = () => {
+                const path = window.location.pathname;
+                const marker = path.lastIndexOf('/menu_item');
+                return marker >= 0 ? path.slice(0, marker) : '';
+            };
+
+            const loadRecipe = async (item) => {
+                if (!item || !item.dataset.href) return;
+                const currentRequest = ++requestID;
+                detail.innerHTML = '<div class="placeholder-text">Loading recipe…</div>';
+                try {
+                    let html;
+                    if (window.IsEdge && typeof window.loadPageHTML === 'function') {
+                        html = await window.loadPageHTML(item.dataset.href);
+                    } else {
+                        const response = await fetch(dataPrefix() + item.dataset.href, { cache: 'no-cache' });
+                        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+                        html = await response.text();
+                    }
+                    const page = new DOMParser().parseFromString(html, 'text/html');
+                    const card = page.querySelector('#rp-menu-card');
+                    if (!card) throw new Error('Recipe card was not found');
+                    if (currentRequest !== requestID || openItem !== item) return;
+                    detail.innerHTML = card.innerHTML;
+                    const recipeCard = detail.querySelector('.drink-details');
+                    if (recipeCard) recipeCard.style.display = 'block';
+                } catch (error) {
+                    if (currentRequest !== requestID || openItem !== item) return;
+                    detail.innerHTML = `<div class="placeholder-text">Unable to load recipe: ${error.message}</div>`;
+                }
+            };
+
+            const openRecipe = (item, updateURL = true) => {
+                if (!item.dataset.href) return;
+                openItem = item;
+                root.querySelectorAll('.menu-item').forEach((row) => row.classList.toggle('active', row === item));
+                main.classList.add('show');
+                placeholder.style.display = 'none';
+                if (updateURL) setItemQuery(item.dataset.id);
+                loadRecipe(item);
+            };
+
+            const closeRecipe = () => {
+                openItem = null;
+                requestID++;
+                pendingRefresh = false;
+                detail.replaceChildren();
+                main.classList.remove('show');
+                placeholder.style.display = '';
+                setItemQuery('');
+            };
+            window.closeDineRecipe = closeRecipe;
+
+            const markInteraction = () => {
+                interacting = true;
+                clearTimeout(interactionTimer);
+                interactionTimer = setTimeout(() => {
+                    interacting = false;
+                    if (pendingRefresh && openItem) {
+                        pendingRefresh = false;
+                        loadRecipe(openItem);
+                    }
+                }, 900);
+            };
+            root.addEventListener('pointerdown', markInteraction, true);
+            root.addEventListener('keydown', markInteraction, true);
+            root.querySelectorAll('.menu-item').forEach((item) => {
+                item.addEventListener('click', () => openRecipe(item));
+            });
+            document.getElementById('dm-back-btn').addEventListener('click', () => {
+                root.querySelectorAll('.menu-item').forEach((item) => item.classList.remove('active'));
+                closeRecipe();
+            });
+
+            const relevantEntities = new Set(['menuitem', 'line', 'step']);
+            const onDataMutated = (event) => {
+                if (!openItem) return;
+                const entity = String(event.detail && event.detail.entity || '').replace(/[^a-z]/gi, '').toLowerCase();
+                if (!relevantEntities.has(entity)) return;
+                if (interacting) {
+                    pendingRefresh = true;
+                    return;
+                }
+                loadRecipe(openItem);
+            };
+            if (window.StateEventBus && window.DATA_MUTATED) {
+                window.StateEventBus.addEventListener(window.DATA_MUTATED, onDataMutated);
+            }
+
+            const selectedID = params.get('item');
+            if (selectedID) {
+                const selected = Array.from(root.querySelectorAll('.menu-item')).find((item) => item.dataset.id === selectedID);
+                if (selected) openRecipe(selected, false);
+            }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
+        else initialize();
+    })();
+</script>
+</div>

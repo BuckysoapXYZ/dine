@@ -1,0 +1,19 @@
+service_table_id	name	capacity	active	last_update
+1	Table 1	4	true	2026-01-01 00:00:00
+2	Table 2	4	true	2026-01-01 00:00:00
+3	Table 3	6	true	2026-01-01 00:00:00
+4	Table 4	6	true	2026-01-01 00:00:00
+5	Table 5	8	true	2026-01-01 00:00:00
+6	Table 6	2	true	2026-01-01 00:00:00
+7	Table 7	4	true	2026-01-01 00:00:00
+8	Table 8	4	true	2026-01-01 00:00:00
+9	Bar 1	1	true	2026-01-01 00:00:00
+10	Bar 2	1	true	2026-01-01 00:00:00
+11	Bar 3	1	true	2026-01-01 00:00:00
+12	Bar 4	1	true	2026-01-01 00:00:00
+13	Bar 5	1	true	2026-01-01 00:00:00
+14	Bar 6	1	true	2026-01-01 00:00:00
+15	Patio 1	4	true	2026-01-01 00:00:00
+16	Patio 2	4	true	2026-01-01 00:00:00
+17	Patio 3	6	true	2026-01-01 00:00:00
+18	Private Room	20	true	2026-01-01 00:00:00

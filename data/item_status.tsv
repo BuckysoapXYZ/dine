@@ -1,0 +1,6 @@
+item_status_id	name	last_update
+1	Queued	2026-01-01 00:00:00
+2	In Progress	2026-01-01 00:00:00
+3	Ready	2026-01-01 00:00:00
+4	Delivered	2026-01-01 00:00:00
+5	Void	2026-01-01 00:00:00

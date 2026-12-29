@@ -1,0 +1,92 @@
+ingredient_id	name	unit	last_update
+1	Vodka	oz	2026-01-01 00:00:00
+2	Gin	oz	2026-01-01 00:00:00
+3	White Rum	oz	2026-01-01 00:00:00
+4	Dark Rum	oz	2026-01-01 00:00:00
+5	Blanco Tequila	oz	2026-01-01 00:00:00
+6	Reposado Tequila	oz	2026-01-01 00:00:00
+7	Mezcal	oz	2026-01-01 00:00:00
+8	Bourbon	oz	2026-01-01 00:00:00
+9	Rye Whiskey	oz	2026-01-01 00:00:00
+10	Blended Scotch	oz	2026-01-01 00:00:00
+11	Islay Scotch	oz	2026-01-01 00:00:00
+12	Cognac	oz	2026-01-01 00:00:00
+13	Cachaça	oz	2026-01-01 00:00:00
+14	Vanilla Vodka	oz	2026-01-01 00:00:00
+15	Campari	oz	2026-01-01 00:00:00
+16	Sweet Vermouth	oz	2026-01-01 00:00:00
+17	Dry Vermouth	oz	2026-01-01 00:00:00
+18	Cointreau	oz	2026-01-01 00:00:00
+19	Triple Sec	oz	2026-01-01 00:00:00
+20	Kahlua	oz	2026-01-01 00:00:00
+21	Aperol	oz	2026-01-01 00:00:00
+22	Lillet Blanc	oz	2026-01-01 00:00:00
+23	Peach Schnapps	oz	2026-01-01 00:00:00
+24	Chambord	oz	2026-01-01 00:00:00
+25	Maraschino Liqueur	oz	2026-01-01 00:00:00
+26	Crème de Violette	oz	2026-01-01 00:00:00
+27	RumChata	oz	2026-01-01 00:00:00
+28	Chocolate Liqueur	oz	2026-01-01 00:00:00
+29	Absinthe	oz	2026-01-01 00:00:00
+30	Domaine de Canton	oz	2026-01-01 00:00:00
+31	Creme de Violet	oz	2026-01-01 00:00:00
+32	Simple Syrup	oz	2026-01-01 00:00:00
+33	Honey Syrup	oz	2026-01-01 00:00:00
+34	Orgeat Syrup	oz	2026-01-01 00:00:00
+35	Rosemary Syrup	oz	2026-01-01 00:00:00
+36	Honey-Ginger Syrup	oz	2026-01-01 00:00:00
+37	Lime Juice	oz	2026-01-01 00:00:00
+38	Lemon Juice	oz	2026-01-01 00:00:00
+39	Orange Juice	oz	2026-01-01 00:00:00
+40	Cranberry Juice	oz	2026-01-01 00:00:00
+41	Pineapple Juice	oz	2026-01-01 00:00:00
+42	Tomato Juice	oz	2026-01-01 00:00:00
+43	Grapefruit Juice	oz	2026-01-01 00:00:00
+44	Cherry Juice	oz	2026-01-01 00:00:00
+45	Cold Brew	oz	2026-01-01 00:00:00
+46	Strawberry Puree	oz	2026-01-01 00:00:00
+47	Grenadine	oz	2026-01-01 00:00:00
+48	Coconut Cream	oz	2026-01-01 00:00:00
+49	Heavy Cream	oz	2026-01-01 00:00:00
+50	Angostura Bitters	dash	2026-01-01 00:00:00
+51	Orange Bitters	dash	2026-01-01 00:00:00
+52	Peychaud's Bitters	dash	2026-01-01 00:00:00
+53	Spicy Bitters	dash	2026-01-01 00:00:00
+54	Lavender Bitters	dash	2026-01-01 00:00:00
+55	Prosecco	oz	2026-01-01 00:00:00
+56	Club Soda	oz	2026-01-01 00:00:00
+57	Tonic Water	oz	2026-01-01 00:00:00
+58	Ginger Beer	oz	2026-01-01 00:00:00
+59	Ginger Ale	oz	2026-01-01 00:00:00
+60	Mint	sprig	2026-01-01 00:00:00
+61	Lime	each	2026-01-01 00:00:00
+62	Lemon	each	2026-01-01 00:00:00
+63	Cucumber	each	2026-01-01 00:00:00
+64	Basil	sprig	2026-01-01 00:00:00
+65	Egg White	each	2026-01-01 00:00:00
+66	Worcestershire Sauce	tsp	2026-01-01 00:00:00
+67	Celery Salt	pinch	2026-01-01 00:00:00
+68	Cajun Seasoning	tbsp	2026-01-01 00:00:00
+69	Cayenne Pepper	tsp	2026-01-01 00:00:00
+70	White Fish Fillet	fillet	2026-01-01 00:00:00
+71	Vegetable Oil	tsp	2026-01-01 00:00:00
+72	Flour Tortilla	each	2026-01-01 00:00:00
+73	Avocado	each	2026-01-01 00:00:00
+74	Little Gem Lettuce	each	2026-01-01 00:00:00
+75	Spring Onion	each	2026-01-01 00:00:00
+76	Salsa	ml	2026-01-01 00:00:00
+77	Sour Cream	pot	2026-01-01 00:00:00
+78	Garlic	clove	2026-01-01 00:00:00
+79	Chicken Wing	each	2026-01-01 00:00:00
+80	Cumin Seeds	tsp	2026-01-01 00:00:00
+81	Olive Oil	tbsp	2026-01-01 00:00:00
+82	Honey	tbsp	2026-01-01 00:00:00
+83	Sea Salt	tsp	2026-01-01 00:00:00
+84	Dill	tbsp	2026-01-01 00:00:00
+85	Lamb Leg	g	2026-01-01 00:00:00
+86	Pita Bread	each	2026-01-01 00:00:00
+87	Salt	tsp	2026-01-01 00:00:00
+88	Sesame Oil	tsp	2026-01-01 00:00:00
+89	Rice Vinegar	tbsp	2026-01-01 00:00:00
+90	Red Chilli Flakes	tsp	2026-01-01 00:00:00
+91	Sesame Seeds	tsp	2026-01-01 00:00:00

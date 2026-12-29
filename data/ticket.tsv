@@ -1,0 +1,4 @@
+ticket_id	recipe_type_id	name	price	last_update
+1	1	Standard drink	12.00	2026-01-01 00:00:00
+2	2	Food	18.00	2026-01-01 00:00:00
+3	\N	Preparation item	0.00	2026-01-01 00:00:00
