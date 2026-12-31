@@ -18,6 +18,13 @@ The launched app with its seed data:
 | ![Drink menu with a recipe open](docs/screenshots/drinks.png) | ![Order queue](docs/screenshots/queue.png) |
 | **Drink menu**: build, glass and garnish of each recipe | **Queue**: tab items from queued to delivered |
 
+### On a phone
+
+| Mobile stations | Mobile floor plan |
+|---|---|
+| ![Dine stations on a phone](docs/screenshots/mobile-home.png) | ![Restaurant floor plan on a phone](docs/screenshots/mobile-tables.png) |
+| **Stations**: server, bartender and kitchen actions | **Floor plan**: dining room, bar, patio and private room |
+
 ## Try it on your computer (about 10 minutes, Mac or Linux)
 
 1. Install **Docker Desktop** from https://www.docker.com/products/docker-desktop/ and open it once.
